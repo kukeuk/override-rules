@@ -8,6 +8,7 @@ host-suffix, 10beasts.net
 host-suffix, 10musume.com
 host-suffix, 123av.com
 host-suffix, 123av.me
+host-suffix, 123av.org
 host-suffix, 12bet.com
 host-suffix, 12vpn.com
 host-suffix, 12vpn.net
@@ -47,6 +48,7 @@ host-suffix, 500px.org
 host-suffix, 51.ca
 host-suffix, 51jav.org
 host-suffix, 51luoben.com
+host-suffix, 51papaya.com
 host-suffix, 5278.cc
 host-suffix, 611study.com
 host-suffix, 611study.icu
@@ -60,6 +62,7 @@ host-suffix, 6parkbbs.com
 host-suffix, 6parker.com
 host-suffix, 6parknews.com
 host-suffix, 7capture.com
+host-suffix, 7x24hrs.com
 host-suffix, 8-d.com
 host-suffix, 85cc.us
 host-suffix, 881903.com
@@ -132,6 +135,7 @@ host-suffix, agoogleaday.com
 host-suffix, agro.hk
 host-suffix, ai.dev
 host-suffix, ai.studio
+host-suffix, aicu.cc
 host-suffix, aidc.com.tw
 host-suffix, aihub.top
 host-suffix, aiosearch.com
@@ -204,6 +208,7 @@ host-suffix, anobii.com
 host-suffix, anonfiles.com
 host-suffix, anonymouse.org
 host-suffix, anthonycalzadilla.com
+host-suffix, anthropic.auth0.com
 host-suffix, anthropic.com
 host-suffix, antiwave.net
 host-suffix, antpool.com
@@ -227,6 +232,7 @@ host-suffix, api.pureapk.com
 host-suffix, api.recaptcha.net
 host-suffix, api.shuaiapi.com
 host-suffix, api.steampowered.com
+host-suffix, api.themoviedb.org
 host-suffix, apiary.io
 host-suffix, apigee.com
 host-suffix, apk.support
@@ -404,6 +410,7 @@ host-suffix, bigjapanesesex.com
 host-suffix, bignews.org
 host-suffix, bigone.com
 host-suffix, bild.de
+host-suffix, bilibili.tv
 host-suffix, bilinovel.com
 host-suffix, biliworld.com
 host-suffix, binance.com
@@ -573,6 +580,7 @@ host-suffix, broadpressinc.com
 host-suffix, brookings.edu
 host-suffix, brutaltgp.com
 host-suffix, bsky.app
+host-suffix, bsky.chat
 host-suffix, bsky.network
 host-suffix, bsky.social
 host-suffix, bt4g.org
@@ -798,7 +806,10 @@ host-suffix, ck101.com
 host-suffix, clashyun.com
 host-suffix, classicalguitarblog.net
 host-suffix, claude.ai
+host-suffix, claude.app
 host-suffix, claude.com
+host-suffix, claudemcpcontent.com
+host-suffix, claudeusercontent.com
 host-suffix, cldr.unicode.org
 host-suffix, clearsurance.com
 host-suffix, clementine-player.org
@@ -816,6 +827,8 @@ host-suffix, clyp.it
 host-suffix, cmcn.org
 host-suffix, cmegroup.com
 host-suffix, cmi.org.tw
+host-suffix, cmmedia.com.tw
+host-suffix, cmoney.tw
 host-suffix, cms.gov
 host-suffix, cmule.com
 host-suffix, cmx.im
@@ -830,6 +843,7 @@ host-suffix, cnbeta.com.tw
 host-suffix, cnd.org
 host-suffix, cnnews.chosun.com
 host-suffix, cnpolitics.org
+host-suffix, cnyes.com
 host-suffix, co.ng.mil
 host-suffix, coat.co.jp
 host-suffix, cobinhood.com
@@ -860,6 +874,7 @@ host-suffix, comparitech.com
 host-suffix, compileheart.com
 host-suffix, connect.facebook.net
 host-suffix, conoha.jp
+host-suffix, console.typesafe.ai
 host-suffix, contests.twilio.com
 host-suffix, cool18.com
 host-suffix, coolaler.com
@@ -947,6 +962,7 @@ host-suffix, dalianmeng.org
 host-suffix, daliulian.org
 host-suffix, danbooru.donmai.us
 host-suffix, danke4china.net
+host-suffix, danmakus.com
 host-suffix, darmau.co
 host-suffix, darpa.mil
 host-suffix, darrenliuwei.com
@@ -1071,6 +1087,7 @@ host-suffix, dt18.com
 host-suffix, dtiblog.com
 host-suffix, dtic.mil
 host-suffix, dubox.com
+host-suffix, duck.ai
 host-suffix, duck.com
 host-suffix, duckduckgo.com
 host-suffix, duckmylife.com
@@ -1096,6 +1113,7 @@ host-suffix, e-classical.com.tw
 host-suffix, e-gold.com
 host-suffix, e-hentai.org
 host-suffix, e-hentaidb.com
+host-suffix, e-info.org.tw
 host-suffix, e-zone.com.hk
 host-suffix, e123.hk
 host-suffix, e621.net
@@ -1415,13 +1433,14 @@ host-suffix, g.ai
 host-suffix, g.co
 host-suffix, g0v.social
 host-suffix, g6hentai.com
+host-suffix, ga.jspm.io
 host-suffix, gab.com
 host-suffix, gabocorp.com
 host-suffix, gagaoolala.com
 host-suffix, galenwu.com
-host-suffix, game735.com
 host-suffix, gamer.com.tw
 host-suffix, gamez.com.tw
+host-suffix, gamma.app
 host-suffix, ganjing.com
 host-suffix, ganjingworld.com
 host-suffix, gaoming.net
@@ -1794,6 +1813,7 @@ host-suffix, greatfire.org
 host-suffix, greatfire.us7.list-manage.com
 host-suffix, greatfirevpn.com
 host-suffix, greatfirewallofchina.org
+host-suffix, greenbean.media
 host-suffix, greenpeace.org
 host-suffix, greenvpn.net
 host-suffix, grindr.com
@@ -1893,13 +1913,16 @@ host-suffix, hka8964.wordpress.com
 host-suffix, hkanews.wordpress.com
 host-suffix, hkbookcity.com
 host-suffix, hkchronicles.com
+host-suffix, hkcitycreation.com
 host-suffix, hkcnews.com
 host-suffix, hkcoc.com
 host-suffix, hkcoc.weather.com.hk
+host-suffix, hkcourtnews.com
 host-suffix, hkdc.us
 host-suffix, hkej.com
 host-suffix, hket.com
 host-suffix, hkfaa.com
+host-suffix, hkfeature.com
 host-suffix, hkgalden.com
 host-suffix, hkgolden.com
 host-suffix, hkgpao.com
@@ -2222,6 +2245,7 @@ host-suffix, khc.edu.tw
 host-suffix, kichiku-doujinko.com
 host-suffix, kik.com
 host-suffix, killwall.com
+host-suffix, kimootoko.net
 host-suffix, kindle4rss.com
 host-suffix, kindleren.com
 host-suffix, kingdomsalvation.org
@@ -2308,6 +2332,7 @@ host-suffix, library-access.sk
 host-suffix, library.usc.cuhk.edu.hk
 host-suffix, libredd.it
 host-suffix, lifemiles.com
+host-suffix, lifesitenews.com
 host-suffix, lighten.org.tw
 host-suffix, lighti.me
 host-suffix, lightnovel.cn
@@ -2316,6 +2341,7 @@ host-suffix, lih.kg
 host-suffix, lihkg.com
 host-suffix, like.com
 host-suffix, lilaoshibushinilaoshi.com
+host-suffix, limedia.tw
 host-suffix, line-apps.com
 host-suffix, line-scdn.net
 host-suffix, line.me
@@ -2411,6 +2437,7 @@ host-suffix, marxist.net
 host-suffix, marxists.org
 host-suffix, mas.to
 host-suffix, mash.to
+host-suffix, master-insight.com
 host-suffix, mastodon.cloud
 host-suffix, mastodon.host
 host-suffix, mastodon.online
@@ -2426,7 +2453,7 @@ host-suffix, matters.news
 host-suffix, matters.town
 host-suffix, matthewdgreen.wordpress.com
 host-suffix, mattwilcox.net
-host-suffix, maven.neoforged.net
+host-suffix, mc.yandex.ru
 host-suffix, mcadforums.com
 host-suffix, mcaf.ee
 host-suffix, mceindex.com
@@ -2462,7 +2489,9 @@ host-suffix, meridian-trust.org
 host-suffix, meripet.com
 host-suffix, merit-times.com.tw
 host-suffix, messenger.com
+host-suffix, meta.ai
 host-suffix, meta.com
+host-suffix, metaaivm.com
 host-suffix, metafilter.com
 host-suffix, metamask.io
 host-suffix, metart.com
@@ -2502,6 +2531,7 @@ host-suffix, mingshengbao.com
 host-suffix, minhhue.net
 host-suffix, miningpoolhub.com
 host-suffix, ministrybooks.org
+host-suffix, minkch.com
 host-suffix, minzhuzhongguo.org
 host-suffix, miraheze.org
 host-suffix, mirdc.org.tw
@@ -2545,6 +2575,7 @@ host-suffix, momoshop.com.tw
 host-suffix, mondex.org
 host-suffix, money-link.com.tw
 host-suffix, moneydj.com
+host-suffix, moneynet.com.tw
 host-suffix, monica.im
 host-suffix, monitorchina.org
 host-suffix, monocloud.me
@@ -2563,6 +2594,7 @@ host-suffix, mos.ru
 host-suffix, mosavi.io
 host-suffix, motherless.com
 host-suffix, movements.org
+host-suffix, movie.eroterest.net
 host-suffix, moviefap.com
 host-suffix, mpettis.com
 host-suffix, mpfinance.com
@@ -2583,6 +2615,7 @@ host-suffix, muzi.com
 host-suffix, muzi.net
 host-suffix, muzu.tv
 host-suffix, mvg.jp
+host-suffix, my-formosa.com.tw
 host-suffix, my-private-network.co.uk
 host-suffix, my.pcloud.com
 host-suffix, myaudiocast.com
@@ -2631,6 +2664,7 @@ host-suffix, ned.org
 host-suffix, nekoslovakia.net
 host-suffix, neo-miracle.com
 host-suffix, neodb.social
+host-suffix, neoforged.net
 host-suffix, neowin.net
 host-suffix, nephobox.com
 host-suffix, netalert.me
@@ -2665,6 +2699,7 @@ host-suffix, newtalk.tw
 host-suffix, newthuhole.com
 host-suffix, newyorker.com
 host-suffix, nexon.com
+host-suffix, nextapple.com
 host-suffix, nextdigital.com.hk
 host-suffix, nexton-net.jp
 host-suffix, nexttv.com.tw
@@ -2696,6 +2731,9 @@ host-suffix, nitter.net
 host-suffix, niu.moe
 host-suffix, niusnews.com
 host-suffix, njactb.org
+host-suffix, njav.com
+host-suffix, njav.tv
+host-suffix, njavtv.com
 host-suffix, nlfreevpn.com
 host-suffix, nmsl.website
 host-suffix, nnews.eu
@@ -2857,6 +2895,7 @@ host-suffix, parse.com
 host-suffix, parsevideo.com
 host-suffix, partnerstack.xyz
 host-suffix, passion.com
+host-suffix, passiontimes.hk
 host-suffix, paste.ee
 host-suffix, pastie.org
 host-suffix, patreon.com
@@ -2949,6 +2988,7 @@ host-suffix, plexvpn.pro
 host-suffix, plurk.com
 host-suffix, plus.codes
 host-suffix, pmatehunter.com
+host-suffix, po-kaki-to.com
 host-suffix, po2b.com
 host-suffix, podbean.com
 host-suffix, podcast.co
@@ -3035,6 +3075,7 @@ host-suffix, ptwxz.com
 host-suffix, pubu.com.tw
 host-suffix, puffinbrowser.com
 host-suffix, pullfolio.co
+host-suffix, pulsehknews.com
 host-suffix, pure18.com
 host-suffix, pureconcepts.net
 host-suffix, pureinsight.org
@@ -3046,6 +3087,7 @@ host-suffix, putty.org
 host-suffix, pximg.net
 host-suffix, python.com.tw
 host-suffix, qbittorrent.org
+host-suffix, qgcmz.com
 host-suffix, qgirl.com.tw
 host-suffix, qi-gong.me
 host-suffix, qianbai.tw
@@ -3262,6 +3304,7 @@ host-suffix, shadowsocks.be
 host-suffix, shadowsocks.com.hk
 host-suffix, shadowsocks.org
 host-suffix, shahit.biz
+host-suffix, shanghainationalparty.com
 host-suffix, share-videos.se
 host-suffix, share.america.gov
 host-suffix, sharecool.org
@@ -3301,6 +3344,7 @@ host-suffix, sinchew.com.my
 host-suffix, sing-box.sagernet.org
 host-suffix, singaporepools.com.sg
 host-suffix, singlelogin.se
+host-suffix, singpao.com.hk
 host-suffix, singtao.com
 host-suffix, singtaousa.com
 host-suffix, sinoants.com
@@ -3367,6 +3411,7 @@ host-suffix, sosreader.com
 host-suffix, sotwe.com
 host-suffix, soubory.com
 host-suffix, soulcaliburhentai.net
+host-suffix, soulogic.com
 host-suffix, soundcloud.com
 host-suffix, soundofhope.org
 host-suffix, soundon.fm
@@ -3377,6 +3422,7 @@ host-suffix, southmongolia.org
 host-suffix, southnews.com.tw
 host-suffix, southpark.cc.com
 host-suffix, sowers.org.hk
+host-suffix, spacedesk.net
 host-suffix, spaceforce.mil
 host-suffix, spaces.hightail.com
 host-suffix, spacex.com
@@ -3508,6 +3554,7 @@ host-suffix, taiwanhot.net
 host-suffix, taiwanjustice.net
 host-suffix, taiwanncf.org.tw
 host-suffix, taiwannews.com.tw
+host-suffix, taiwantoday.tw
 host-suffix, taiwantt.org.tw
 host-suffix, talkatone.com
 host-suffix, talkboxapp.com
@@ -3572,6 +3619,7 @@ host-suffix, thebodyshop-usa.com
 host-suffix, thecenter.mit.edu
 host-suffix, thechasernews.co.uk
 host-suffix, thechinacollection.org
+host-suffix, thecollectivehk.com
 host-suffix, theconversation.com
 host-suffix, thedalailamamovie.com
 host-suffix, thediplomat.com
@@ -3587,18 +3635,22 @@ host-suffix, thehun.net
 host-suffix, theinitium.com
 host-suffix, theintercept.com
 host-suffix, thenewslens.com
+host-suffix, theonlinecitizen.com
 host-suffix, thepiratebay.org
 host-suffix, theporndude.com
 host-suffix, theportalwiki.com
 host-suffix, theprint.in
 host-suffix, thesaturdaypaper.com.au
+host-suffix, thestandard.com.hk
 host-suffix, thestandnews.com
+host-suffix, thestar.com
 host-suffix, thetatoken.org
 host-suffix, thetibetpost.com
 host-suffix, thetvdb.com
 host-suffix, theweek.com
 host-suffix, thewgo.org
 host-suffix, thewirechina.com
+host-suffix, thewitnesshk.com
 host-suffix, theync.com
 host-suffix, thinkchina.sg
 host-suffix, thinkgeek.com
@@ -3723,6 +3775,7 @@ host-suffix, torlock.com
 host-suffix, torproject.org
 host-suffix, torrentgalaxy.to
 host-suffix, torrentkitty.tv
+host-suffix, torrentleech.org
 host-suffix, torrentprivacy.com
 host-suffix, torrentproject.se
 host-suffix, torrenty.org
@@ -4042,6 +4095,7 @@ host-suffix, vultryhw.com
 host-suffix, w-pool.com
 host-suffix, w3s.link
 host-suffix, waffle1999.com
+host-suffix, waifulabs.com
 host-suffix, wainao.me
 host-suffix, walletconnect.com
 host-suffix, walletconnect.org
@@ -4170,6 +4224,7 @@ host-suffix, wo3ttt.wordpress.com
 host-suffix, woeser.com
 host-suffix, wokar.org
 host-suffix, wolfax.com
+host-suffix, womany.net
 host-suffix, wombo.ai
 host-suffix, woolyss.com
 host-suffix, woopie.jp
@@ -4277,6 +4332,7 @@ host-suffix, xn--ngstr-lra8j.com
 host-suffix, xn--noss43i.com
 host-suffix, xn--oiq.cc
 host-suffix, xn--p8j9a0d9c9a.xn--q9jyb4c
+host-suffix, xn--tiq30f9x7a5ym3tz.com
 host-suffix, xn--u2u927b.com
 host-suffix, xn--vuqv2cf7wzyig79c.com
 host-suffix, xnpool.com
@@ -4352,6 +4408,7 @@ host-suffix, youtubeeducation.com
 host-suffix, youtubegaming.com
 host-suffix, youtubekids.com
 host-suffix, youversion.com
+host-suffix, youversionapi.com
 host-suffix, youwin.com
 host-suffix, youxu.info
 host-suffix, yt.be
@@ -4420,6 +4477,7 @@ host-suffix, zootool.com
 host-suffix, zophar.net
 host-suffix, zorrovpn.com
 host-suffix, zozotown.com
+host-suffix, zozovideo.com
 host-suffix, zpn.im
 host-suffix, zspeeder.me
 host-suffix, zuo.la

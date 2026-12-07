@@ -2,17 +2,17 @@
 # 上游：https://ruleset.skk.moe/Clash/domainset/cdn.txt
 #########################################
 # Sukka's Ruleset - CDN Domains
-# Last Updated: 2026-10-08T10:17:55.635Z
-# Size: 4685
+# Last Updated: 2026-12-05T16:16:06.338Z
+# Size: 4704
 # License: AGPL 3.0
 # Homepage: https://ruleset.skk.moe
 # GitHub: https://github.com/SukkaW/Surge
 #
 # This file contains object storage and static assets CDN domains.
 #
-# $content-hash-v1$:r6VZZkC6fXyLAVkr2_iv4S30nuy0KrLagXiaO4L6dF4$
+# $content-hash-v1$:WqavXBfrE1jdaDbo86u3hJ_SSVSfQui-UJTa4p6rPRQ$
 #########################################
-host-suffix, 7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe
+host-suffix, 7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 host-suffix, 0x0.st
 host-suffix, eep.io
 host-suffix, +.esm.sh
@@ -77,6 +77,7 @@ host-suffix, i.gzn.jp
 host-suffix, i.ibb.co
 host-suffix, i.vgy.me
 host-suffix, icons.ly
+host-suffix, imgur.la
 host-suffix, +.jspm.dev
 host-suffix, +.jspm.org
 host-suffix, +.loli.net
@@ -334,6 +335,7 @@ host-suffix, p.sda1.dev
 host-suffix, +.pagecdn.io
 host-suffix, +.pgimgs.com
 host-suffix, +.phncdn.com
+host-suffix, pic2.99.co
 host-suffix, +.pinimg.com
 host-suffix, +.pixhost.to
 host-suffix, pixoraa.cc
@@ -371,6 +373,7 @@ host-suffix, +.sndimg.com
 host-suffix, sp.nba.com
 host-suffix, +.ss-cdn.com
 host-suffix, st.agrd.eu
+host-suffix, +.static.pub
 host-suffix, +.strpst.com
 host-suffix, +.surrit.com
 host-suffix, +.sxccdn.com
@@ -661,7 +664,6 @@ host-suffix, +.chasecdn.com
 host-suffix, +.cloudlin.vip
 host-suffix, +.corsproxy.io
 host-suffix, +.crossbell.io
-host-suffix, css.4jpg.top
 host-suffix, data.peer.as
 host-suffix, david-dm.org
 host-suffix, +.dditsadn.com
@@ -1035,9 +1037,7 @@ host-suffix, pics.vpdmm.cc
 host-suffix, +.picsum.photos
 host-suffix, +.place-hold.it
 host-suffix, pomf2.lain.la
-host-suffix, proxy.cors.sh
 host-suffix, r2.dejavu.moe
-host-suffix, r2cdn.c7d.dev
 host-suffix, +.randomuser.me
 host-suffix, +.rawgithub.com
 host-suffix, +.rcsobjects.it
@@ -1052,6 +1052,7 @@ host-suffix, s3.anilist.co
 host-suffix, s3.envato.com
 host-suffix, s3.go2778.com
 host-suffix, s4.anilist.co
+host-suffix, s53.erome.com
 host-suffix, sat.windy.com
 host-suffix, +.sendspace.com
 host-suffix, +.sfbassets.com
@@ -1094,7 +1095,6 @@ host-suffix, +.webinfcdn.net
 host-suffix, +.wixstatic.com
 host-suffix, +.workoscdn.com
 host-suffix, +.wowmodels.com
-host-suffix, www.10086.win
 host-suffix, www.acgpix.de
 host-suffix, +.xdaimages.com
 host-suffix, +.xhpingcdn.com
@@ -1129,7 +1129,6 @@ host-suffix, +.bytebucket.org
 host-suffix, c.animaapp.com
 host-suffix, c.marsflag.com
 host-suffix, c.navattic.com
-host-suffix, c1.patreon.com
 host-suffix, c4.patreon.com
 host-suffix, c5.patreon.com
 host-suffix, c6.patreon.com
@@ -1311,7 +1310,6 @@ host-suffix, +.liangzipic.com
 host-suffix, +.live-video.net
 host-suffix, +.media-imdb.com
 host-suffix, +.media.ci-en.jp
-host-suffix, media.evolv.ai
 host-suffix, media.masto.nu
 host-suffix, media.mstdn.io
 host-suffix, media.trakt.tv
@@ -1357,7 +1355,6 @@ host-suffix, s1.divhunt.com
 host-suffix, s3.2233778.xyz
 host-suffix, +.sbcdnvideo.com
 host-suffix, scache.vzw.com
-host-suffix, scdn.clerk.com
 host-suffix, sdata.ndtv.com
 host-suffix, sdk.qikify.com
 host-suffix, +.sentry-cdn.com
@@ -1385,7 +1382,6 @@ host-suffix, static.reo.dev
 host-suffix, static.snyk.io
 host-suffix, static.toss.im
 host-suffix, static.xns.one
-host-suffix, static.yfsp.tv
 host-suffix, stc.utdstc.com
 host-suffix, +.sthlstatic.com
 host-suffix, stream.mux.com
@@ -1403,6 +1399,7 @@ host-suffix, tile.ourmap.us
 host-suffix, time.apple.com
 host-suffix, tn.upornia.com
 host-suffix, +.torproject.org
+host-suffix, +.trvl-media.com
 host-suffix, +.typography.com
 host-suffix, +.ungrounded.net
 host-suffix, us-js.zonka.co
@@ -1433,6 +1430,7 @@ host-suffix, api.bintray.com
 host-suffix, api.weather.com
 host-suffix, +.app.gitbook.com
 host-suffix, asset.chase.com
+host-suffix, assets-v2.99.co
 host-suffix, assets.about.me
 host-suffix, assets.bbhub.io
 host-suffix, assets.canny.io
@@ -1440,6 +1438,7 @@ host-suffix, assets.cello.so
 host-suffix, assets.clibo.tw
 host-suffix, assets.game8.co
 host-suffix, assets.goat.com
+host-suffix, assets.grab.com
 host-suffix, assets.habr.com
 host-suffix, assets.jable.tv
 host-suffix, assets.kagi.com
@@ -1450,7 +1449,6 @@ host-suffix, assets.time.com
 host-suffix, assets.yande.re
 host-suffix, assets.zpic.biz
 host-suffix, attach.setn.com
-host-suffix, avts.wmlabs.net
 host-suffix, +.bestfreecdn.com
 host-suffix, +.bleepstatic.com
 host-suffix, +.bp.blogspot.com
@@ -1506,6 +1504,7 @@ host-suffix, cdn.parsely.com
 host-suffix, cdn.perfops.net
 host-suffix, cdn.pixabay.com
 host-suffix, cdn.plus500.com
+host-suffix, cdn.priv.center
 host-suffix, cdn.privacy.com
 host-suffix, cdn.quadpay.com
 host-suffix, cdn.readmoo.com
@@ -1601,6 +1600,7 @@ host-suffix, icons.llamao.fi
 host-suffix, image.gyutto.jp
 host-suffix, image.status.io
 host-suffix, images.dmca.com
+host-suffix, images.higgs.ai
 host-suffix, images.kick.com
 host-suffix, images.pluto.tv
 host-suffix, images.vudu.com
@@ -1654,7 +1654,6 @@ host-suffix, +.net.anydesk.com
 host-suffix, +.nftstorage.link
 host-suffix, object.innei.in
 host-suffix, objects.hit.moe
-host-suffix, pacdn.500px.org
 host-suffix, +.parastorage.com
 host-suffix, pcz.javidol.org
 host-suffix, +.permaweb.eu.org
@@ -1797,6 +1796,7 @@ host-suffix, assets.volvo.com
 host-suffix, assets.xmind.net
 host-suffix, assets.zephr.com
 host-suffix, assets2.canny.io
+host-suffix, avatar.erome.com
 host-suffix, badges.gitter.im
 host-suffix, +.blackbaudcdn.net
 host-suffix, +.blink-script.com
@@ -1805,7 +1805,6 @@ host-suffix, +.bootstrapcdn.com
 host-suffix, +.bugly.qcloud.com
 host-suffix, bundlephobia.com
 host-suffix, cache.ip-api.com
-host-suffix, cache.sgvafs.com
 host-suffix, +.capcutstatic.com
 host-suffix, cdn-1.porn87.com
 host-suffix, cdn-1.strava.com
@@ -1855,7 +1854,6 @@ host-suffix, cdn.playwire.com
 host-suffix, cdn.roboflow.com
 host-suffix, cdn.roseperl.com
 host-suffix, cdn.scaleflex.it
-host-suffix, cdn.seedance2.ai
 host-suffix, +.cdn.signalfx.com
 host-suffix, cdn.simplesat.io
 host-suffix, cdn.skymavis.com
@@ -1887,7 +1885,6 @@ host-suffix, +.dc-telemetry.net
 host-suffix, +.directupload.net
 host-suffix, +.dockerstatic.com
 host-suffix, +.dreamscape.cloud
-host-suffix, drscdn.500px.org
 host-suffix, e.deviantart.net
 host-suffix, embed.lantern.io
 host-suffix, embed.reddit.com
@@ -1900,6 +1897,7 @@ host-suffix, f.convertkit.com
 host-suffix, +.fakestoreapi.com
 host-suffix, fast.appcues.com
 host-suffix, fdn.gsmarena.com
+host-suffix, file-paa.zoom.us
 host-suffix, +.files.bbci.co.uk
 host-suffix, +.files.gitbook.io
 host-suffix, files.stripe.com
@@ -1946,6 +1944,7 @@ host-suffix, images2.vudu.com
 host-suffix, +.img-dpreview.com
 host-suffix, img.adspower.net
 host-suffix, img.badgesize.io
+host-suffix, img.cf.47news.jp
 host-suffix, img.connatix.com
 host-suffix, img.highporn.net
 host-suffix, img.informer.com
@@ -2013,6 +2012,7 @@ host-suffix, media3.giphy.com
 host-suffix, media4.giphy.com
 host-suffix, +.meetupstatic.com
 host-suffix, meteorclient.com
+host-suffix, metrics.manus.im
 host-suffix, +.mirror-media.xyz
 host-suffix, +.neweggimages.com
 host-suffix, ocsp.godaddy.com
@@ -2050,7 +2050,6 @@ host-suffix, +.s3.wasabisys.com
 host-suffix, s8.maxstream.org
 host-suffix, +.scribdassets.com
 host-suffix, sdk.customfit.ai
-host-suffix, segapi.clerk.com
 host-suffix, shots.codepen.io
 host-suffix, +.sny.monosnap.com
 host-suffix, static.arxiv.org
@@ -2314,6 +2313,7 @@ host-suffix, image.ap-mail.org
 host-suffix, image.civitai.com
 host-suffix, image.comicbz.com
 host-suffix, image.freepik.com
+host-suffix, image.gameapps.hk
 host-suffix, image.mgstage.com
 host-suffix, image.prntscr.com
 host-suffix, image.xmanhua.net
@@ -2422,6 +2422,7 @@ host-suffix, static.anysex.com
 host-suffix, static.bbci.co.uk
 host-suffix, static.beebom.com
 host-suffix, static.buffer.com
+host-suffix, static.capcom.com
 host-suffix, static.carfax.com
 host-suffix, static.chaika.moe
 host-suffix, static.change.org
@@ -2469,10 +2470,10 @@ host-suffix, tiles3.planet.com
 host-suffix, todoist.b-cdn.net
 host-suffix, tools.refokus.com
 host-suffix, +.transcend-cdn.com
+host-suffix, +.travel-assets.com
 host-suffix, uhf.microsoft.com
 host-suffix, v2.listenloop.com
 host-suffix, +.videodelivery.net
-host-suffix, w2.influxdata.com
 host-suffix, wa.arounddeal.com
 host-suffix, wa1.aninoapps.com
 host-suffix, +.walmartimages.com
@@ -2627,6 +2628,7 @@ host-suffix, imagecdn.mixlr.com
 host-suffix, imageio.forbes.com
 host-suffix, +.images-dnxlive.com
 host-suffix, +.images.androeed.ru
+host-suffix, images.barrons.com
 host-suffix, images.g2crowd.com
 host-suffix, images.moegoat.com
 host-suffix, images.samsung.com
@@ -2638,7 +2640,6 @@ host-suffix, img.fastcybers.com
 host-suffix, img.hellofresh.com
 host-suffix, img.sparknotes.com
 host-suffix, imgproxy.windy.com
-host-suffix, imgrs.apkcombo.com
 host-suffix, imgs3.hcaptcha.com
 host-suffix, +.intercomassets.com
 host-suffix, +.ipfs-gateway.cloud
@@ -2662,6 +2663,7 @@ host-suffix, maps.wikimedia.org
 host-suffix, maptile.osmand.net
 host-suffix, media-cms.ayoba.me
 host-suffix, media.cgtrader.com
+host-suffix, media.datacamp.com
 host-suffix, media.flaticon.com
 host-suffix, media.formula1.com
 host-suffix, media.gamestop.com
@@ -2699,8 +2701,8 @@ host-suffix, preview.anysex.com
 host-suffix, previews.123rf.com
 host-suffix, proxy.spigotmc.org
 host-suffix, public.hare200.com
+host-suffix, public.popclip.app
 host-suffix, +.quip-marketing.com
-host-suffix, r2cdn.corespeed.io
 host-suffix, reader.readmoo.com
 host-suffix, registry.oomol.com
 host-suffix, +.replicate.delivery
@@ -2756,6 +2758,7 @@ host-suffix, static.snaptube.in
 host-suffix, static.srcspot.com
 host-suffix, static.svc.litv.tv
 host-suffix, static.tp-link.com
+host-suffix, static.truemed.com
 host-suffix, static.uptimia.com
 host-suffix, static.workday.com
 host-suffix, static.xgroovy.com
@@ -2782,13 +2785,13 @@ host-suffix, upload.teftera.com
 host-suffix, uploads.guim.co.uk
 host-suffix, uploads.linear.app
 host-suffix, v2uploads.zopim.io
+host-suffix, vcc-assets.8x8.com
 host-suffix, vector.hereapi.com
 host-suffix, video3.mingpao.com
 host-suffix, videos.elephas.app
 host-suffix, videos.ohentai.org
 host-suffix, videos2.edclub.com
 host-suffix, vids.imagepost.com
-host-suffix, walter-r2.trakt.tv
 host-suffix, +.warnermediacdn.com
 host-suffix, web-cdn.bitrise.io
 host-suffix, webp.frostming.com
@@ -2818,6 +2821,7 @@ host-suffix, archive.mozilla.org
 host-suffix, assets-cdn.jable.tv
 host-suffix, assets-cdn.porn.com
 host-suffix, assets-docs.dify.ai
+host-suffix, assets-static.99.co
 host-suffix, assets-www.xbox.com
 host-suffix, assets.adobedtm.com
 host-suffix, assets.airbuddy.app
@@ -3009,6 +3013,7 @@ host-suffix, media.karousell.com
 host-suffix, media.newyorker.com
 host-suffix, media.shopimind.com
 host-suffix, +.media.strapiapp.com
+host-suffix, media.trekbikes.com
 host-suffix, medium-media.vgm.io
 host-suffix, +.motherlessmedia.com
 host-suffix, +.msftconnecttest.com
@@ -3094,13 +3099,13 @@ host-suffix, static.zerochan.net
 host-suffix, storageapi.fleek.co
 host-suffix, sync.getpublica.com
 host-suffix, tag.unifyintent.com
-host-suffix, tags.nationwide.com
 host-suffix, thumb.wikimedia.org
 host-suffix, thumbnails.padre.gg
 host-suffix, thumbs.onlyfans.com
 host-suffix, thumbs2.sendvid.com
 host-suffix, tile2.intervals.icu
 host-suffix, tiles.mapillary.com
+host-suffix, tiles.onemap.gov.sg
 host-suffix, tileserver.b10s.net
 host-suffix, time.cloudflare.com
 host-suffix, tuf-repo.github.com
@@ -3173,9 +3178,9 @@ host-suffix, cdn.boostcommerce.io
 host-suffix, cdn.botframework.com
 host-suffix, cdn.buymeacoffee.com
 host-suffix, cdn.c1.amplience.net
+host-suffix, cdn.capcom-unity.com
 host-suffix, cdn.clever-cloud.com
 host-suffix, cdn.cnx-software.com
-host-suffix, cdn.downdetector.com
 host-suffix, cdn.dynamicyield.com
 host-suffix, cdn.fastcomments.com
 host-suffix, cdn.forms.office.net
@@ -3266,6 +3271,7 @@ host-suffix, imgproxy.flathub.org
 host-suffix, instafeed.nfcube.com
 host-suffix, +.ipfs.genenetwork.org
 host-suffix, +.ipfs.scalaproject.io
+host-suffix, iprsoftwaremedia.com
 host-suffix, jac.yahoosandbox.com
 host-suffix, js.verygoodvault.com
 host-suffix, jsmodule.svc.litv.tv
@@ -3351,6 +3357,7 @@ host-suffix, static.grammarly.com
 host-suffix, static.helpjuice.com
 host-suffix, static.incapsula.com
 host-suffix, static.infomaniak.ch
+host-suffix, static.karousell.com
 host-suffix, static.macupdate.com
 host-suffix, static.mediafire.com
 host-suffix, static.meteoblue.com
@@ -3370,8 +3377,6 @@ host-suffix, statics.simpshub.com
 host-suffix, stats.codesandbox.io
 host-suffix, status.canarymail.io
 host-suffix, +.steamusercontent.com
-host-suffix, storage.synctrack.io
-host-suffix, storageapi.fleek.one
 host-suffix, storageapi2.fleek.co
 host-suffix, +.superfiliate-cdn.com
 host-suffix, +.superhumanstatic.com
@@ -3457,6 +3462,7 @@ host-suffix, cdn.freebiesupply.com
 host-suffix, cdn.heapanalytics.com
 host-suffix, cdn.joincommunity.xyz
 host-suffix, +.cdn.printfriendly.com
+host-suffix, cdn.protect.clerk.com
 host-suffix, cdn.prowritingaid.com
 host-suffix, cdn.shoppinggives.com
 host-suffix, cdn.simplelocalize.io
@@ -3472,14 +3478,15 @@ host-suffix, cdn11.bigcommerce.com
 host-suffix, cdn2-imgix.macpaw.com
 host-suffix, cdn2.downdetector.com
 host-suffix, cdn2.unrealengine.com
+host-suffix, cdn3.downdetector.com
 host-suffix, cdn3.unrealengine.com
+host-suffix, cdn4.downdetector.com
 host-suffix, cdn77.boyfriendtv.com
 host-suffix, cdna.pcpartpicker.com
 host-suffix, cdne-pics.youjizz.com
 host-suffix, cdnjs.betterstack.com
 host-suffix, +.chargebeestaticv2.com
 host-suffix, chat-assets.front.app
-host-suffix, +.claudeusercontent.com
 host-suffix, cloud.typenetwork.com
 host-suffix, +.cloud1.influxdata.com
 host-suffix, +.cloud2.influxdata.com
@@ -3509,6 +3516,7 @@ host-suffix, +.fimfiction-static.net
 host-suffix, font-public.canva.com
 host-suffix, +.framerusercontent.com
 host-suffix, front-resource.fs.com
+host-suffix, frontend2.locally.com
 host-suffix, +.gateway.serph.network
 host-suffix, +.githubusercontent.com
 host-suffix, gitpkg-fork.vercel.sh
@@ -3528,6 +3536,7 @@ host-suffix, images.everyplate.com
 host-suffix, images.findagrave.com
 host-suffix, +.images.hentaicity.com
 host-suffix, images.icon-icons.com
+host-suffix, images.macworld.co.uk
 host-suffix, img.foresightnews.pro
 host-suffix, imgs.search.brave.com
 host-suffix, imgs.socialinsider.io
@@ -3547,7 +3556,6 @@ host-suffix, media.cleanshot.cloud
 host-suffix, media.games.dmm.co.jp
 host-suffix, media.gettyimages.com
 host-suffix, media.graphassets.com
-host-suffix, media.hentaifreak.org
 host-suffix, media.identity.ui.com
 host-suffix, media.invisioncic.com
 host-suffix, media.istockphoto.com
@@ -3563,7 +3571,6 @@ host-suffix, oneocsp.microsoft.com
 host-suffix, opensignal.cdnbye.com
 host-suffix, organizer.bizzabo.com
 host-suffix, +.parsecusercontent.com
-host-suffix, participants.evolv.ai
 host-suffix, pictures-cdn.porn.com
 host-suffix, pixel-cdn.default.com
 host-suffix, platform.theverge.com
@@ -3573,6 +3580,7 @@ host-suffix, quests.armorgames.com
 host-suffix, resize-image.vocus.cc
 host-suffix, resizing.flixster.com
 host-suffix, resource-accel.fs.com
+host-suffix, resource.flomoapp.com
 host-suffix, resource.logitech.com
 host-suffix, rest.happierleads.com
 host-suffix, scontent.whatsapp.net
@@ -3583,6 +3591,7 @@ host-suffix, sequoia.cdn-apple.com
 host-suffix, services.linkfire.com
 host-suffix, sig.grumpybumpers.com
 host-suffix, siloh-ns1.plutotv.net
+host-suffix, sl3-cdn.karousell.com
 host-suffix, speedmedia2.jfrog.com
 host-suffix, +.ssl-images-amazon.com
 host-suffix, st3.depositphotos.com
@@ -3765,6 +3774,7 @@ host-suffix, media.steampowered.com
 host-suffix, megapx-assets.dcard.tw
 host-suffix, +.misskeyusercontent.com
 host-suffix, moderate.cleantalk.org
+host-suffix, mweb-cdn.karousell.com
 host-suffix, +.nel.measure.office.net
 host-suffix, newassets.hcaptcha.com
 host-suffix, nodeassets.nbcnews.com
@@ -3878,7 +3888,6 @@ host-suffix, assets.clever-cloud.com
 host-suffix, assets.clickfunnels.com
 host-suffix, +.assets.digitalocean.com
 host-suffix, assets.lemonsqueezy.com
-host-suffix, assets.mcp.corespeed.io
 host-suffix, assets.science.nasa.gov
 host-suffix, assets.singaporeair.com
 host-suffix, assets.streamlinehq.com
@@ -3907,6 +3916,7 @@ host-suffix, cdn-static-1.medium.com
 host-suffix, cdn-uicons.flaticon.com
 host-suffix, cdn.northropgrumman.com
 host-suffix, cdn.prod.www.spiegel.de
+host-suffix, cdn.promo.capcomusa.com
 host-suffix, cdn.ready-market.com.tw
 host-suffix, +.cdn.survey.medallia.com
 host-suffix, cdn.worldvectorlogo.com
@@ -3920,6 +3930,7 @@ host-suffix, +.contenthub.allstate.com
 host-suffix, creator-image.javhd.com
 host-suffix, cw-image-resizer.cwg.tw
 host-suffix, dd.blackhawknetwork.com
+host-suffix, digitalassets.tesla.com
 host-suffix, dlstats.izzyondroid.org
 host-suffix, doujin-assets.dmm.co.jp
 host-suffix, eaassets-a.akamaihd.net
@@ -3981,10 +3992,12 @@ host-suffix, s3media.squarespace.com
 host-suffix, safebrowsing.google.com
 host-suffix, +.sciencedirectassets.com
 host-suffix, screenshots.webflow.com
+host-suffix, scribe-web-sdk.grab.com
 host-suffix, scripts.dailymail.co.uk
 host-suffix, server.arcgisonline.com
 host-suffix, static-assets.juksy.com
 host-suffix, static-images.remax.com
+host-suffix, static-page.tp-link.com
 host-suffix, static.chrome-stats.com
 host-suffix, static.fastboostcdn.com
 host-suffix, static.filestackapi.com
@@ -4060,6 +4073,7 @@ host-suffix, axiecdn.axieinfinity.com
 host-suffix, brick.freetls.fastly.net
 host-suffix, +.buildkiteusercontent.com
 host-suffix, +.bundle.thimatic-apps.com
+host-suffix, +.butterfly-effect-cdn.dev
 host-suffix, cache.omnicalculator.com
 host-suffix, cdn-image01.casetify.com
 host-suffix, cdn-image02.casetify.com
@@ -4131,9 +4145,7 @@ host-suffix, segment.digitalocean.com
 host-suffix, service-icons.zeabur.com
 host-suffix, +.settings.crashlytics.com
 host-suffix, sf-coze-web-cdn.coze.com
-host-suffix, showcase.abovemarket.com
 host-suffix, sp-spiegel-de.spiegel.de
-host-suffix, spotlightimage.biggo.com
 host-suffix, static-assets.mapbox.com
 host-suffix, static-assets.vinted.com
 host-suffix, static-forms.klaviyo.com
@@ -4166,6 +4178,7 @@ host-suffix, app-static.sendsafely.com
 host-suffix, asset-cdn.uscardforum.com
 host-suffix, assets.map.brightcove.com
 host-suffix, assets.media-platform.com
+host-suffix, assets.monetizationos.com
 host-suffix, assets.openalternative.co
 host-suffix, +.assets.shortbread.aws.dev
 host-suffix, assets.squarewebsites.org
@@ -4202,6 +4215,7 @@ host-suffix, hub-assets.displaycal.net
 host-suffix, hv-monsterdb-data.skk.moe
 host-suffix, im.np-payment-gateway.com
 host-suffix, image-forwarder.notaku.so
+host-suffix, image.icon-gen.svc.ui.com
 host-suffix, image.p-c2-x.abema-tv.com
 host-suffix, images.microcms-assets.io
 host-suffix, images.opencollective.com
@@ -4211,6 +4225,7 @@ host-suffix, lastfm.freetls.fastly.net
 host-suffix, lift-ai-js.marketlinc.com
 host-suffix, logos.speedtestcustom.com
 host-suffix, lzd-img-global.slatic.net
+host-suffix, manifest.prod.boltdns.net
 host-suffix, marketing.thingiverse.com
 host-suffix, mir-s3-cdn-cf.behance.net
 host-suffix, mixin-images.zeromesh.net
@@ -4255,10 +4270,6 @@ host-suffix, tiles.maps.opensearch.org
 host-suffix, trekcdnprod.azureedge.net
 host-suffix, tuf-repo-cdn.sigstore.dev
 host-suffix, ubistatic2-a.akamaihd.net
-host-suffix, unlimited-cdn.waifu2x.net
-host-suffix, v-tiles1.downdetector.com
-host-suffix, v-tiles2.downdetector.com
-host-suffix, v-tiles3.downdetector.com
 host-suffix, vz-2222604c-50b.b-cdn.net
 host-suffix, vz-c0fe498e-5ab.b-cdn.net
 host-suffix, web-assets.esetstatic.com
@@ -4416,6 +4427,7 @@ host-suffix, static-production.npmjs.com
 host-suffix, static-webfonts.myfonts.com
 host-suffix, static.acm.account.sony.com
 host-suffix, static.captcha-delivery.com
+host-suffix, static1.straitstimes.com.sg
 host-suffix, sts.online.visualstudio.com
 host-suffix, tvdownloaddw-a.akamaihd.net
 host-suffix, typescript.visualstudio.com
@@ -4430,6 +4442,7 @@ host-suffix, +.agechecker-northern-apps.com
 host-suffix, +.agechecker.northern-apps.com
 host-suffix, +.applicationinsights.azure.cn
 host-suffix, assets-cdn.watchdisneyfe.com
+host-suffix, assets.claudeusercontent.com
 host-suffix, assets.positional-bucket.com
 host-suffix, assets4.mist-train-girls.com
 host-suffix, cdn-dynmedia-1.microsoft.com
@@ -4476,6 +4489,7 @@ host-suffix, static-oforms.onlyoffice.com
 host-suffix, +.static-prod-web.miniclip.com
 host-suffix, static-r.kamihimeproject.net
 host-suffix, static-secure-uploads.ui.com
+host-suffix, static.claudeusercontent.com
 host-suffix, static.community.workday.com
 host-suffix, static.edge.microsoftapp.net
 host-suffix, static2.sharepointonline.com
@@ -4484,6 +4498,7 @@ host-suffix, store-images.s-microsoft.com
 host-suffix, +.tunnels.api.visualstudio.com
 host-suffix, ui-statics-cf.streamable.com
 host-suffix, uos-support-files.svc.ui.com
+host-suffix, upload.claudeusercontent.com
 host-suffix, vsmarketplacebadge.apphb.com
 host-suffix, wctour-images.worldchess.com
 host-suffix, akamai-assets.squarespace.com
@@ -4536,6 +4551,7 @@ host-suffix, cdn.designerapp.osi.office.net
 host-suffix, cdn.quickemailverification.com
 host-suffix, cdn.rex.contents.rakuten.co.jp
 host-suffix, config.extension.grammarly.com
+host-suffix, customer-first-focus.b-cdn.net
 host-suffix, dev.visualwebsiteoptimizer.com
 host-suffix, edgeassetservice.azureedge.net
 host-suffix, explorer-api.walletconnect.com
@@ -4570,6 +4586,7 @@ host-suffix, android-safebrowsing.google.com
 host-suffix, bookface-static.ycombinator.com
 host-suffix, brand-assets.cne.ngc.nvidia.com
 host-suffix, bunnycdn-video-assets.b-cdn.net
+host-suffix, cdn-resize-prod-com.500px.cloud
 host-suffix, cdn-widgetsrepository.yotpo.com
 host-suffix, cdn.playersupport.riotgames.com
 host-suffix, cdn.techcommunity.microsoft.com
@@ -4606,6 +4623,7 @@ host-suffix, static.institution.grammarly.com
 host-suffix, static.registration.bluehost.com
 host-suffix, +.w-credentialless-staticblitz.com
 host-suffix, assets-growth-common.circleci.com
+host-suffix, assets.temporary-phone-number.com
 host-suffix, consumersiteimages.trustpilot.net
 host-suffix, firebase-settings.crashlytics.com
 host-suffix, firebaselogging-pa.googleapis.com
@@ -4680,6 +4698,7 @@ host-suffix, edge-cloud-resource-static.azureedge.net
 host-suffix, edgecdn-embza6g8cacagcbn.z01.azurefd.net
 host-suffix, cdn.mcauto-images-production.sendgrid.net
 host-suffix, cf-images.ap-northeast-1.prod.boltdns.net
+host-suffix, cf-images.ap-southeast-1.prod.boltdns.net
 host-suffix, marfeelexperimentsexperienceengine.mrf.io
 host-suffix, prod-streaming-video-msn-com.akamaized.net
 host-suffix, talon-website-prod.ecosec.on.epicgames.com

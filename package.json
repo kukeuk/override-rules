@@ -1,44 +1,53 @@
 {
   "name": "override-rules",
   "private": true,
-  "version": "2.7.8",
+  "version": "2.10.5",
   "description": "Override rules YAML generator",
   "license": "MIT",
   "type": "commonjs",
   "scripts": {
     "typecheck": "node node_modules/typescript-native/bin/tsc --noEmit",
     "build": "npm run typecheck && node scripts/build.mjs",
-    "generate": "tsx scripts/yaml_generator/generator.ts",
+    "generate": "tsx scripts/yaml-generator/generator.ts",
+    "test": "node --import tsx --test \"tests/**/*.test.ts\"",
+    "test:quickjs": "node scripts/quickjs-smoke.mjs",
+    "clients": "node scripts/generate-clients.mjs",
     "artifacts": "npm run build && npm run generate",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "knip": "knip",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "test:cov": "c8 --all --include \"main.ts\" --include \"{args,analysis,builders,data,templates,types,utils}/**/*.ts\" --include \"scripts/yaml-generator/**/*.ts\" --reporter=text --reporter=text-summary --reporter=html node --import tsx --test \"tests/**/*.test.ts\"",
+    "audit": "npm audit --omit=dev",
     "prepare": "husky",
     "preversion": "npm run lint && npm run typecheck",
     "version": "node scripts/changelog.mjs && git add CHANGELOG.md",
-    "postversion": "git push --follow-tags",
-    "test:quickjs": "node scripts/quickjs-smoke.mjs",
-    "clients": "node scripts/generate-clients.mjs"
+    "postversion": "git push --follow-tags"
   },
   "dependencies": {
-    "yaml": "^2.9.0"
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "^10.0.1",
-    "@types/node": "^26.2.0",
+    "@types/node": "^26.6.11",
+    "c8": "^12.0.0",
     "esbuild": "^0.28.2",
-    "eslint": "^10.10.0",
-    "eslint-config-prettier": "^10.1.8",
-    "git-cliff": "^2.13.1",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-sonarjs": "^4.2.3",
+    "git-cliff": "^2.14.2",
     "husky": "^9.1.7",
-    "lint-staged": "^17.5.1",
-    "prettier": "^3.9.7",
-    "tsx": "^4.23.13",
+    "knip": "^6.51.1",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.2",
+    "quickjs-emscripten": "^0.32.0",
+    "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.70.0",
-    "typescript-native": "npm:typescript@^7.0.2",
-    "quickjs-emscripten": "^0.32.0"
+    "typescript-eslint": "^8.74.0",
+    "typescript-native": "npm:typescript@^7.0.2"
   },
   "lint-staged": {
     "*.{ts,js,json,md,yml,yaml}": [
@@ -46,6 +55,6 @@
     ]
   },
   "allowScripts": {
-    "esbuild@0.28.2": true
+    "esbuild": true
   }
 }

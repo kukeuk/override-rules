@@ -14,6 +14,7 @@ host, builds.dotnet.microsoft.com
 host, downloadmirror.intel.com
 host, pkgs.tailscale.com
 host, dl.tailscale.com
+host, vscode.download.prss.microsoft.com
 
 # Brave
 host, updates-cdn.bravesoftware.com

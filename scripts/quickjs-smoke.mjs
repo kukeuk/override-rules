@@ -53,11 +53,12 @@ const checks = [
                 out["rule-providers"] && typeof out["rule-providers"] === "object",
                 "缺少 rule-providers"
             );
-            assert(out["rule-providers"].Muse, "缺少 Muse provider");
+            assert(out["rule-providers"].AIServices, "缺少 AIServices provider");
             assert(
-                out.rules.some((r) => r.startsWith("RULE-SET,Muse,")),
-                "rules 缺少 RULE-SET,Muse"
+                out.rules.some((r) => r.startsWith("RULE-SET,AIServices,")),
+                "rules 缺少 RULE-SET,AIServices"
             );
+            assert(!out.dns.fallback, "dns 不应包含 fallback（本 fork 已禁用）");
             assert(
                 out["proxy-groups"].some((g) => g.name === "AI服务"),
                 "缺少 AI服务 策略组"

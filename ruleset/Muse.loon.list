@@ -1,7 +1,0 @@
-# 由 scripts/generate-clients.mjs 生成，请勿手改；改上游后重新跑脚本
-# 上游：ruleset/Muse.list
-# Muse (Meta AI Agent) - explicit routing independent of GeoSite DB version
-DOMAIN-SUFFIX,muse.ai
-DOMAIN-SUFFIX,meta.ai
-DOMAIN-SUFFIX,metaaivm.com
-DOMAIN-SUFFIX,ai.meta.com

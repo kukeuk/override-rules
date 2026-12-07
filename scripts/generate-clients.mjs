@@ -28,17 +28,30 @@ const RAW = "https://raw.githubusercontent.com/kukeuk/override-rules/master";
 const BM = "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule";
 const ICON_CDN = "https://cdn.jsdelivr.net";
 
-// ---- 从 src/constants.ts 解析国家/地区元数据（名称、正则、图标、权重） ----
+// ---- 从 data/countries.ts 解析国家/地区元数据（名称、正则、图标、权重） ----
 function parseCountries() {
-    const src = readFileSync(join(ROOT, "src/constants.ts"), "utf8");
+    const src = readFileSync(join(ROOT, "data/countries.ts"), "utf8");
+    // 新版源码中部分地区使用计算键 [COUNTRY_KEYS.xxx]，先建立键名到字面名称的映射
+    const keysBlock = src.slice(
+        src.indexOf("export const COUNTRY_KEYS"),
+        src.indexOf("} as const")
+    );
+    const keyMap = {};
+    // eslint-disable-next-line sonarjs/super-linear-regex -- 仅解析本仓库受控源码文本，输入可控
+    for (const m of keysBlock.matchAll(/(\w+):\s*"([^"]+)"/g)) keyMap[m[1]] = m[2];
+    const qureM = src.match(/const QURE = `([^`]+)`/);
+    const qure = qureM ? qureM[1].replace("${CDN_URL}", ICON_CDN) : "";
     const start = src.indexOf("export const countriesMeta");
     const end = src.indexOf("\n};", start);
     const block = src.slice(start, end);
     const parts = block.split(/^ {4}(\S+): \{$/m);
     const list = [];
     for (let i = 1; i + 1 < parts.length; i += 2) {
-        const name = parts[i];
+        let name = parts[i];
+        const computed = name.match(/^\[COUNTRY_KEYS\.(\w+)\]$/);
+        if (computed) name = keyMap[computed[1]] ?? name;
         const body = parts[i + 1];
+        // eslint-disable-next-line sonarjs/super-linear-regex -- 移植的旧脚本：仅解析本仓库受控源码文本，输入可控
         const patM = body.match(/pattern:\s*\n?\s*"((?:[^"\\]|\\.)*)"/);
         if (!patM) continue;
         const iconM = body.match(/icon:\s*`([^`]+)`/);
@@ -48,7 +61,7 @@ function parseCountries() {
             group: `${name}节点`,
             filter: `Sub-${name}`,
             pattern: patM[1].replace(/\\\\/g, "\\"),
-            icon: iconM ? iconM[1].replace("${CDN_URL}", ICON_CDN) : "",
+            icon: iconM ? iconM[1].replace("${QURE}", qure).replace("${CDN_URL}", ICON_CDN) : "",
             weight: weightM ? parseInt(weightM[1], 10) : 999,
         });
     }
@@ -57,6 +70,7 @@ function parseCountries() {
 }
 const COUNTRIES = parseCountries();
 const OFFLINE = process.argv.includes("--offline");
+// eslint-disable-next-line sonarjs/no-clear-text-protocols -- 写入 Loon/QX 配置的测速地址沿用 http，避免 TLS 干扰测速
 const SPEEDTEST_URL = "http://www.gstatic.com/generate_204";
 
 const GEN_HEADER = `# 由 scripts/generate-clients.mjs 生成，请勿手改；改上游后重新跑脚本`;
@@ -167,6 +181,7 @@ const EXTERNAL = [
 ];
 
 /** 从 yaml payload 提取规则行；顺手把 Loyalsoldier 的 '+.域名' 记法转成 DOMAIN-SUFFIX */
+// eslint-disable-next-line sonarjs/cognitive-complexity -- 移植的旧脚本：保持原有解析逻辑，不做结构重构
 function fromYamlPayload(text) {
     const lines = [];
     let inPayload = false;
@@ -196,6 +211,7 @@ function fromYamlPayload(text) {
 async function fetchExternal() {
     console.log("== 抓取外部源 ==");
     for (const { name, url, kind } of EXTERNAL) {
+        // eslint-disable-next-line no-undef -- 脚本运行于 Node 18+，fetch 为运行时全局
         const res = await fetch(url);
         if (!res.ok) throw new Error(`抓取失败 ${url}: ${res.status}`);
         const text = await res.text();
@@ -326,12 +342,6 @@ const REMOTES = [
         tag: "加密货币",
     },
     // GEOSITE,category-finance：无可靠第三方等价集，暂略（命中时走 Final）
-    {
-        loon: `${CDN}/ruleset/Muse.loon.list`,
-        qx: `${CDN}/ruleset/Muse.qx.list`,
-        policy: G.AI,
-        tag: "Muse",
-    },
     {
         loon: `${BM}/Loon/OpenAI/OpenAI.list`,
         qx: `${BM}/QuantumultX/OpenAI/OpenAI.list`,
@@ -546,6 +556,7 @@ const GROUP_MEMBERS = {
 
 // ---------------------------------------------------------------- 生成配置
 
+// eslint-disable-next-line sonarjs/cognitive-complexity -- 移植的旧脚本：保持原有生成逻辑，不做结构重构
 function buildLoonConf(raw = false) {
     const L = [];
     L.push(GEN_HEADER);
@@ -653,9 +664,11 @@ function buildQxConf(raw = false) {
             L.push(`static=${name}, direct, ${countryGroups}, img-url=${ICONS[name]}`);
             continue;
         }
-        const members = GROUP_MEMBERS[name].map((m) =>
-            m === G.DIRECT ? "direct" : m === "REJECT" ? "reject" : m
-        );
+        const members = GROUP_MEMBERS[name].map((m) => {
+            if (m === G.DIRECT) return "direct";
+            if (m === "REJECT") return "reject";
+            return m;
+        });
         if (qxType === "available") {
             L.push(
                 `available=${name}, ${members.join(", ")}, url=${SPEEDTEST_URL}, interval=600, img-url=${ICONS[name]}`
