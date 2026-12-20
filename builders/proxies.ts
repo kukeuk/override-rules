@@ -18,6 +18,8 @@ export function buildProxies(nodes: ProxyNode[], forceUDP: ForceUDP): ProxyNode[
         ) {
             node.ports = "20000-30000";
             node["hop-interval"] = 30;
+            node.up = "200 Mbps";
+            node.down = "200 Mbps";
         }
         switch (forceUDP) {
             case 0:
