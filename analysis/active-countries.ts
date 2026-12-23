@@ -12,15 +12,15 @@ import type { ProxyNode } from "../types/proxy";
  * @returns 按权重排序的地区名数组（不含后缀）
  */
 export function getActiveCountryNames(
-    countryNodes: Record<string, ProxyNode[]>,
-    minCount: number
+	countryNodes: Record<string, ProxyNode[]>,
+	minCount: number
 ): string[] {
-    return Object.entries(countryNodes)
-        .filter(([, nodes]) => nodes.length >= minCount)
-        .sort(([a], [b]) => {
-            const wa = countriesMeta[a].weight ?? Infinity;
-            const wb = countriesMeta[b].weight ?? Infinity;
-            return wa - wb;
-        })
-        .map(([country]) => country);
+	return Object.entries(countryNodes)
+		.filter(([, nodes]) => nodes.length >= minCount)
+		.sort(([a], [b]) => {
+			const wa = countriesMeta[a].weight ?? Infinity;
+			const wb = countriesMeta[b].weight ?? Infinity;
+			return wa - wb;
+		})
+		.map(([country]) => country);
 }

@@ -41,169 +41,167 @@ const ADBLOCK_VALUES = [0, 1, 2, 3] as const;
 type AdblockValue = (typeof ADBLOCK_VALUES)[number];
 
 type GeneratorScriptArgs = { [K in FlagName]: boolean } & {
-    regex: true;
-    grouptype: string;
-    adblock: string;
+	regex: true;
+	grouptype: string;
+	adblock: string;
 };
 
 interface ComboArgs {
-    flags: FlagArgs;
-    grouptype: GroupTypeValue;
-    adblock: AdblockValue;
+	flags: FlagArgs;
+	grouptype: GroupTypeValue;
+	adblock: AdblockValue;
 }
 
 interface VmSandbox extends Record<string, unknown> {
-    $arguments: GeneratorScriptArgs;
-    console: Console;
-    main?: (config: ClashConfig) => ClashConfig;
+	$arguments: GeneratorScriptArgs;
+	console: Console;
+	main?: (config: ClashConfig) => ClashConfig;
 }
 
 /** 完成初始化的沙箱：convert.js 已暴露可用的 main 函数。 */
 type ConvertContext = VmSandbox & { main: (config: ClashConfig) => ClashConfig };
 
 async function loadFakeConfig(): Promise<ClashConfig> {
-    const raw = await readFile(FAKE_PROXIES_FILE, "utf-8");
-    const json = JSON.parse(raw) as ClashConfig;
-    if (!Array.isArray(json.proxies)) {
-        throw new Error("fake_proxies.json 缺少 proxies 数组");
-    }
-    return json;
+	const raw = await readFile(FAKE_PROXIES_FILE, "utf-8");
+	const json = JSON.parse(raw) as ClashConfig;
+	if (!Array.isArray(json.proxies)) {
+		throw new Error("fake_proxies.json 缺少 proxies 数组");
+	}
+	return json;
 }
 
 function toYAML(obj: ClashConfig): string {
-    return YAML.stringify(obj, { indent: 2, simpleKeys: false });
+	return YAML.stringify(obj, { indent: 2, simpleKeys: false });
 }
 
 function generateArgCombos(): ComboArgs[] {
-    const combos: ComboArgs[] = [];
-    for (let mask = 0; mask < 1 << FLAGS.length; mask++) {
-        const flags = {} as FlagArgs;
-        FLAGS.forEach((flag, i) => {
-            flags[flag] = Boolean(mask & (1 << i));
-        });
-        for (const grouptype of GROUPTYPE_VALUES) {
-            for (const adblock of ADBLOCK_VALUES) {
-                combos.push({ flags, grouptype, adblock });
-            }
-        }
-    }
-    return combos;
+	const combos: ComboArgs[] = [];
+	for (let mask = 0; mask < 1 << FLAGS.length; mask++) {
+		const flags = {} as FlagArgs;
+		FLAGS.forEach((flag, i) => {
+			flags[flag] = Boolean(mask & (1 << i));
+		});
+		for (const grouptype of GROUPTYPE_VALUES) {
+			for (const adblock of ADBLOCK_VALUES) {
+				combos.push({ flags, grouptype, adblock });
+			}
+		}
+	}
+	return combos;
 }
 
 /** 求值 convert.js 一次；之后每个组合只替换 $arguments，避免重复读取与创建沙箱。 */
 function loadConvertContext(code: string): ConvertContext {
-    const sandbox: VmSandbox = {
-        $arguments: {
-            ipv6: false,
-            full: false,
-            keepalive: false,
-            fakeip: false,
-            quic: false,
-            tun: false,
-            regex: true,
-            grouptype: "1",
-            adblock: "0",
-        },
-        console,
-    };
+	const sandbox: VmSandbox = {
+		$arguments: {
+			ipv6: false,
+			full: false,
+			keepalive: false,
+			fakeip: false,
+			quic: false,
+			tun: false,
+			regex: true,
+			grouptype: "1",
+			adblock: "0",
+		},
+		console,
+	};
 
-    vm.createContext(sandbox);
-    // 在沙箱中执行本仓库自行构建的 convert.js 以生成 YAML，代码来源受控
-    // eslint-disable-next-line sonarjs/code-eval
-    vm.runInContext(code, sandbox, { filename: "convert.js" });
+	vm.createContext(sandbox);
+	// 在沙箱中执行本仓库自行构建的 convert.js 以生成 YAML，代码来源受控
+	// eslint-disable-next-line sonarjs/code-eval
+	vm.runInContext(code, sandbox, { filename: "convert.js" });
 
-    if (typeof sandbox.main !== "function") {
-        throw new Error("convert.js 未暴露 main 函数 (未在顶层定义?)");
-    }
+	if (typeof sandbox.main !== "function") {
+		throw new Error("convert.js 未暴露 main 函数 (未在顶层定义?)");
+	}
 
-    return sandbox as ConvertContext;
+	return sandbox as ConvertContext;
 }
 
 function runConvert(ctx: ConvertContext, baseConfig: ClashConfig, args: ComboArgs): ClashConfig {
-    ctx.$arguments = {
-        ...args.flags,
-        grouptype: String(args.grouptype),
-        regex: true,
-        adblock: String(args.adblock),
-    };
+	ctx.$arguments = {
+		...args.flags,
+		grouptype: String(args.grouptype),
+		regex: true,
+		adblock: String(args.adblock),
+	};
 
-    return ctx.main(structuredClone(baseConfig));
+	return ctx.main(structuredClone(baseConfig));
 }
 
 function fileNameFromArgs(args: ComboArgs): string {
-    const flagParts = FLAGS.map((flag) => `${flag}-${Number(args.flags[flag])}`);
-    return `config_gt-${args.grouptype}_adblock-${args.adblock}_${flagParts.join("_")}.yaml`;
+	const flagParts = FLAGS.map((flag) => `${flag}-${Number(args.flags[flag])}`);
+	return `config_gt-${args.grouptype}_adblock-${args.adblock}_${flagParts.join("_")}.yaml`;
 }
 
 async function cleanupLegacyYamlFiles(): Promise<void> {
-    const flagPatterns = FLAGS.map((flag) => `${flag}-\\d`);
-    const currentPattern = new RegExp(
-        `^config_gt-\\d_adblock-\\d_${flagPatterns.join("_")}\\.yaml$`
-    );
+	const flagPatterns = FLAGS.map((flag) => `${flag}-\\d`);
+	const currentPattern = new RegExp(`^config_gt-\\d_adblock-\\d_${flagPatterns.join("_")}\\.yaml$`);
 
-    for (const fileName of await readdir(OUTPUT_DIR)) {
-        if (!/^config_.*\.yaml$/.test(fileName)) {
-            continue;
-        }
-        if (currentPattern.test(fileName)) {
-            continue;
-        }
+	for (const fileName of await readdir(OUTPUT_DIR)) {
+		if (!/^config_.*\.yaml$/.test(fileName)) {
+			continue;
+		}
+		if (currentPattern.test(fileName)) {
+			continue;
+		}
 
-        try {
-            await unlink(path.join(OUTPUT_DIR, fileName));
-        } catch {
-            // 忽略单文件删除失败，继续清理后续文件
-        }
-    }
+		try {
+			await unlink(path.join(OUTPUT_DIR, fileName));
+		} catch {
+			// 忽略单文件删除失败，继续清理后续文件
+		}
+	}
 }
 
 function resolveLimit(total: number): number {
-    const raw = process.env.LIMIT_COMBOS;
-    if (!raw) return total;
+	const raw = process.env.LIMIT_COMBOS;
+	if (!raw) return total;
 
-    const parsed = Number.parseInt(raw, 10);
-    if (Number.isNaN(parsed) || parsed <= 0) {
-        return total;
-    }
-    return Math.min(parsed, total);
+	const parsed = Number.parseInt(raw, 10);
+	if (Number.isNaN(parsed) || parsed <= 0) {
+		return total;
+	}
+	return Math.min(parsed, total);
 }
 
 export async function main(): Promise<void> {
-    const code = await readFile(CONVERT_FILE, "utf-8").catch((error: unknown) => {
-        if (error instanceof Error && "code" in error && error.code === "ENOENT") {
-            throw new Error("未找到 convert.js，请先运行 npm run build");
-        }
-        throw error;
-    });
+	const code = await readFile(CONVERT_FILE, "utf-8").catch((error: unknown) => {
+		if (error instanceof Error && "code" in error && error.code === "ENOENT") {
+			throw new Error("未找到 convert.js，请先运行 npm run build");
+		}
+		throw error;
+	});
 
-    const baseConfig = await loadFakeConfig();
-    const context = loadConvertContext(code);
-    await mkdir(OUTPUT_DIR, { recursive: true });
-    await cleanupLegacyYamlFiles();
+	const baseConfig = await loadFakeConfig();
+	const context = loadConvertContext(code);
+	await mkdir(OUTPUT_DIR, { recursive: true });
+	await cleanupLegacyYamlFiles();
 
-    const combos = generateArgCombos();
-    const limit = resolveLimit(combos.length);
-    let count = 0;
+	const combos = generateArgCombos();
+	const limit = resolveLimit(combos.length);
+	let count = 0;
 
-    console.log(`将生成 ${limit} 个 YAML 文件 (共 ${combos.length} 种组合)`);
+	console.log(`将生成 ${limit} 个 YAML 文件 (共 ${combos.length} 种组合)`);
 
-    for (const args of combos) {
-        if (count >= limit) break;
+	for (const args of combos) {
+		if (count >= limit) break;
 
-        const config = runConvert(context, baseConfig, args);
-        delete config.proxies;
+		const config = runConvert(context, baseConfig, args);
+		delete config.proxies;
 
-        const yaml = toYAML(config);
-        const filePath = path.join(OUTPUT_DIR, fileNameFromArgs(args));
-        await writeFile(filePath, `${yaml}\n`, "utf-8");
-        console.log(`[生成] ${path.relative(process.cwd(), filePath)}`);
-        count += 1;
-    }
+		const yaml = toYAML(config);
+		const filePath = path.join(OUTPUT_DIR, fileNameFromArgs(args));
+		await writeFile(filePath, `${yaml}\n`, "utf-8");
+		console.log(`[生成] ${path.relative(process.cwd(), filePath)}`);
+		count += 1;
+	}
 
-    console.log(`完成：输出 ${count} 个 YAML 文件到 ${path.relative(process.cwd(), OUTPUT_DIR)}`);
+	console.log(`完成：输出 ${count} 个 YAML 文件到 ${path.relative(process.cwd(), OUTPUT_DIR)}`);
 }
 
 main().catch((error: unknown) => {
-    console.error("生成失败:", error);
-    process.exitCode = 1;
+	console.error("生成失败:", error);
+	process.exitCode = 1;
 });

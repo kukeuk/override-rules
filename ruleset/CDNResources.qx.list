@@ -2,39 +2,38 @@
 # 上游：https://ruleset.skk.moe/Clash/non_ip/cdn.txt
 #########################################
 # Sukka's Ruleset - CDN Domains
-# Last Updated: 2026-11-30T09:44:05.913Z
-# Size: 86
+# Last Updated: 2026-12-17T15:29:00.422Z
+# Size: 85
 # License: AGPL 3.0
 # Homepage: https://ruleset.skk.moe
 # GitHub: https://github.com/SukkaW/Surge
 #
 # This file contains object storage and static assets CDN domains.
 #
-# $content-hash-v1$:7O-oDzY9NChfBe2YFy0xRDd5z6Xg4PRnGKIqGyz5d-Y$
+# $content-hash-v1$:FapLvrLKiDszSlWZqY9f-wO4U2qTlkhf-h-ltaOPJCs$
 #########################################
-host, 7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 host, cdn-msp.jmcomic.me
 host, cdn-msp.18comic.org
 host, cdn-msp.18comic.vip
 host, cdn-msp.jmcomic-zzz.one
-host-keyword, -files.gitbook.io
-host-keyword, vod-adaptive.akamaized.net
-host-keyword, web-assets.zendesk
-host-keyword, -res.cloudinary.com
-host-keyword, dsn.algolia.net
-host-keyword, -thumbs.pornhost.com
-host-keyword, -cdn.eporner.com
-host-keyword, cdn.adultempire.com
 host-keyword, -assets.dmm.co.jp
-host-keyword, static.trustpilot.com
-host-keyword, scripts.trustpilot.com
-host-keyword, images.trustpilot.com
-host-keyword, cdn.trustpilot.net
-host-keyword, assets.trustpilot.net
-host-keyword, images.trustpilot.net
 host-keyword, -assets.worldsex.com
+host-keyword, -cdn.eporner.com
+host-keyword, -files.gitbook.io
+host-keyword, -images.disco-api.com
+host-keyword, -res.cloudinary.com
+host-keyword, -thumbs.pornhost.com
 host-keyword, -thumbs.worldsex.com
 host-keyword, 99avcdn
-host-keyword, -images.disco-api.com
+host-keyword, assets.trustpilot.net
+host-keyword, cdn.adultempire.com
+host-keyword, cdn.trustpilot.net
+host-keyword, dsn.algolia.net
+host-keyword, images.trustpilot.com
+host-keyword, images.trustpilot.net
+host-keyword, scripts.trustpilot.com
 host-keyword, static.grammarly.com
+host-keyword, static.trustpilot.com
+host-keyword, vod-adaptive.akamaized.net
+host-keyword, web-assets.zendesk
 ################## EOF ##################

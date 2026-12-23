@@ -6,19 +6,19 @@
 import { SPEEDTEST_URL } from "../data/urls";
 import type { GroupType } from "../types/args";
 import type {
-    FallbackProxyGroup,
-    ProxyGroup,
-    ProxyGroupCandidate,
-    ProxyGroupNodeSource,
-    SelectProxyGroup,
-    UrlTestProxyGroup,
+	FallbackProxyGroup,
+	ProxyGroup,
+	ProxyGroupCandidate,
+	ProxyGroupNodeSource,
+	SelectProxyGroup,
+	UrlTestProxyGroup,
 } from "../types/proxy";
 
 interface BuildGroupByTypeInput {
-    name: string;
-    icon: string;
-    groupType: GroupType;
-    nodeSource: ProxyGroupNodeSource;
+	name: string;
+	icon: string;
+	groupType: GroupType;
+	nodeSource: ProxyGroupNodeSource;
 }
 
 /**
@@ -26,9 +26,9 @@ interface BuildGroupByTypeInput {
  * 回退到 `DIRECT`，避免生成空代理组。
  */
 function ensureNonEmptyNodeSource(nodeSource: ProxyGroupNodeSource): ProxyGroupNodeSource {
-    if (nodeSource["include-all"]) return nodeSource;
-    if (nodeSource.proxies && nodeSource.proxies.length > 0) return nodeSource;
-    return { ...nodeSource, proxies: ["DIRECT"] };
+	if (nodeSource["include-all"]) return nodeSource;
+	if (nodeSource.proxies && nodeSource.proxies.length > 0) return nodeSource;
+	return { ...nodeSource, proxies: ["DIRECT"] };
 }
 
 /**
@@ -38,30 +38,30 @@ function ensureNonEmptyNodeSource(nodeSource: ProxyGroupNodeSource): ProxyGroupN
  * 的字段与显式名称合并。结果为空时统一回退到 `DIRECT`。
  */
 function normalizeNodeSource(
-    candidates: ProxyGroupCandidate[],
-    includeAll = false
+	candidates: ProxyGroupCandidate[],
+	includeAll = false
 ): ProxyGroupNodeSource {
-    const proxies: string[] = [];
-    const nodeSource: ProxyGroupNodeSource = {};
+	const proxies: string[] = [];
+	const nodeSource: ProxyGroupNodeSource = {};
 
-    for (const candidate of candidates) {
-        if (typeof candidate === "string") {
-            proxies.push(candidate);
-            continue;
-        }
+	for (const candidate of candidates) {
+		if (typeof candidate === "string") {
+			proxies.push(candidate);
+			continue;
+		}
 
-        if (candidate.proxies) proxies.push(...candidate.proxies);
-        if (candidate["include-all"]) nodeSource["include-all"] = true;
-        if (candidate.filter !== undefined) nodeSource.filter = candidate.filter;
-        if (candidate["exclude-filter"] !== undefined) {
-            nodeSource["exclude-filter"] = candidate["exclude-filter"];
-        }
-    }
+		if (candidate.proxies) proxies.push(...candidate.proxies);
+		if (candidate["include-all"]) nodeSource["include-all"] = true;
+		if (candidate.filter !== undefined) nodeSource.filter = candidate.filter;
+		if (candidate["exclude-filter"] !== undefined) {
+			nodeSource["exclude-filter"] = candidate["exclude-filter"];
+		}
+	}
 
-    if (includeAll) nodeSource["include-all"] = true;
-    if (proxies.length > 0) nodeSource.proxies = proxies;
+	if (includeAll) nodeSource["include-all"] = true;
+	if (proxies.length > 0) nodeSource.proxies = proxies;
 
-    return ensureNonEmptyNodeSource(nodeSource);
+	return ensureNonEmptyNodeSource(nodeSource);
 }
 
 /**
@@ -69,55 +69,55 @@ function normalizeNodeSource(
  * groupType：0=select，1=url-test，2=load-balance。
  */
 export function buildGroupByType({
-    name,
-    icon,
-    groupType,
-    nodeSource,
+	name,
+	icon,
+	groupType,
+	nodeSource,
 }: BuildGroupByTypeInput): ProxyGroup {
-    const source = normalizeNodeSource([nodeSource]);
+	const source = normalizeNodeSource([nodeSource]);
 
-    switch (groupType) {
-        case 0:
-            return { name, icon, type: "select", ...source };
-        case 1:
-            return {
-                name,
-                icon,
-                type: "url-test",
-                url: SPEEDTEST_URL,
-                interval: 60,
-                tolerance: 20,
-                ...source,
-            };
-        case 2:
-            return {
-                name,
-                icon,
-                type: "load-balance",
-                strategy: "sticky-sessions",
-                url: SPEEDTEST_URL,
-                interval: 60,
-                tolerance: 20,
-                ...source,
-            };
-    }
+	switch (groupType) {
+		case 0:
+			return { name, icon, type: "select", ...source };
+		case 1:
+			return {
+				name,
+				icon,
+				type: "url-test",
+				url: SPEEDTEST_URL,
+				interval: 60,
+				tolerance: 20,
+				...source,
+			};
+		case 2:
+			return {
+				name,
+				icon,
+				type: "load-balance",
+				strategy: "sticky-sessions",
+				url: SPEEDTEST_URL,
+				interval: 60,
+				tolerance: 20,
+				...source,
+			};
+	}
 }
 
 /** 构造一个手动选择的代理组。 */
 export function selectGroup(
-    name: string,
-    icon: string,
-    candidates: ProxyGroupCandidate[],
-    includeAll = false,
-    hidden: boolean = false
+	name: string,
+	icon: string,
+	candidates: ProxyGroupCandidate[],
+	includeAll = false,
+	hidden: boolean = false
 ): SelectProxyGroup {
-    return {
-        name,
-        icon,
-        type: "select",
-        ...(hidden ? { hidden: true } : {}),
-        ...normalizeNodeSource(candidates, includeAll),
-    };
+	return {
+		name,
+		icon,
+		type: "select",
+		...(hidden ? { hidden: true } : {}),
+		...normalizeNodeSource(candidates, includeAll),
+	};
 }
 
 /**
@@ -127,49 +127,49 @@ export function selectGroup(
  * 使用 `include-all` 可让 Mihomo 在运行时把订阅节点加入该组。
  */
 export function selectAllGroup(
-    name: string,
-    icon: string,
-    excludeFilter?: string
+	name: string,
+	icon: string,
+	excludeFilter?: string
 ): SelectProxyGroup {
-    return {
-        name,
-        icon,
-        type: "select",
-        "include-all": true,
-        ...(excludeFilter ? { "exclude-filter": excludeFilter } : {}),
-    };
+	return {
+		name,
+		icon,
+		type: "select",
+		"include-all": true,
+		...(excludeFilter ? { "exclude-filter": excludeFilter } : {}),
+	};
 }
 
 /** 构造一个自动测速的代理组。 */
 export function urlTestGroup(
-    name: string,
-    icon: string,
-    candidates: ProxyGroupCandidate[]
+	name: string,
+	icon: string,
+	candidates: ProxyGroupCandidate[]
 ): UrlTestProxyGroup {
-    return {
-        name,
-        icon,
-        type: "url-test",
-        url: SPEEDTEST_URL,
-        ...normalizeNodeSource(candidates),
-        interval: 60,
-        tolerance: 20,
-    };
+	return {
+		name,
+		icon,
+		type: "url-test",
+		url: SPEEDTEST_URL,
+		...normalizeNodeSource(candidates),
+		interval: 60,
+		tolerance: 20,
+	};
 }
 
 /** 构造一个故障转移的代理组。 */
 export function fallbackGroup(
-    name: string,
-    icon: string,
-    candidates: ProxyGroupCandidate[]
+	name: string,
+	icon: string,
+	candidates: ProxyGroupCandidate[]
 ): FallbackProxyGroup {
-    return {
-        name,
-        icon,
-        type: "fallback",
-        url: SPEEDTEST_URL,
-        ...normalizeNodeSource(candidates),
-        interval: 60,
-        tolerance: 20,
-    };
+	return {
+		name,
+		icon,
+		type: "fallback",
+		url: SPEEDTEST_URL,
+		...normalizeNodeSource(candidates),
+		interval: 60,
+		tolerance: 20,
+	};
 }

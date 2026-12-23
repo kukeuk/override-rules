@@ -15,16 +15,16 @@ import type { TunConfig } from "../types/clash";
  *   CGNAT/IPv6 地址段（仅在无 Tailscale 节点时排除），`192.168.0.0/16` 为局域网地址段。
  */
 export function buildTunConfig(tunEnabled: boolean, hasTailscale: boolean): TunConfig {
-    return {
-        enable: tunEnabled,
-        stack: "mips",
-        device: "mihomo",
-        "route-exclude-address": [
-            !hasTailscale ? "100.64.0.0/10" : null,
-            !hasTailscale ? "fd7a:115c:a1e0::/48" : null,
-            "192.168.0.0/16",
-        ].filter(isNotNull),
-        "dns-hijack": ["any:53"],
-        mtu: 9000,
-    };
+	return {
+		enable: tunEnabled,
+		stack: "mips",
+		device: "mihomo",
+		"route-exclude-address": [
+			!hasTailscale ? "100.64.0.0/10" : null,
+			!hasTailscale ? "fd7a:115c:a1e0::/48" : null,
+			"192.168.0.0/16",
+		].filter(isNotNull),
+		"dns-hijack": ["any:53"],
+		mtu: 9000,
+	};
 }

@@ -1,5 +1,65 @@
 # Changelog
 
+## [2.10.7](https://github.com/powerfullz/override-rules/compare/src-v2.10.6...src-v2.10.7) (2026-12-16)
+
+
+### Bug Fixes
+
+- Fix(rules): remove `microsoft@cn` from proxy list since their server is
+way too slow ([27cf234](https://github.com/powerfullz/override-rules/commit/27cf2345c65afc001d0cc57352ebb9a6cdd9a982))
+- Unable to login to control plane due to fake-ip problem ([6c1befc](https://github.com/powerfullz/override-rules/commit/6c1befc4cbe047a0509693b62c992f0447180a31))
+
+
+### Chores
+
+- Sync fake-ip filter with ShellCrash list ([ea15fd1](https://github.com/powerfullz/override-rules/commit/ea15fd1e37cab30d72072b7942bbc5fd8579ae7a))
+## [2.10.6](https://github.com/powerfullz/override-rules/compare/src-v2.10.5...src-v2.10.6) (2026-12-13)
+
+
+### Bug Fixes
+
+- Actually install newly updated dependencies i guess ([39c7428](https://github.com/powerfullz/override-rules/commit/39c74285a23edec5a842172baff16f280f31f328))
+- Fix crlf problem on windows by adding `.gitattributes` ([2a98b58](https://github.com/powerfullz/override-rules/commit/2a98b58f20adfc64dd3d79b7ecb9dcbc4d113a29))
+
+
+### Chores
+
+- Update npm dev dependencies ([b6da951](https://github.com/powerfullz/override-rules/commit/b6da951ba17abc2759ad35bd5f23a8b6582dcbfc))
+
+
+### Documentation
+
+- Remove an unneccesary statement from `main.ts` ([76ce27c](https://github.com/powerfullz/override-rules/commit/76ce27c7fe31106e1351424cd729fd7afe75e548))
+- Update readme ([ec1cfba](https://github.com/powerfullz/override-rules/commit/ec1cfba978fe21f5d4d51f2ba03182cc1c9224b2))
+- Document templates/ layer ([05877d4](https://github.com/powerfullz/override-rules/commit/05877d4938dee42868a67254aeb94c2d5191842f))
+- Sync module paths after rename ([0883d3b](https://github.com/powerfullz/override-rules/commit/0883d3b162f1e251f38b74d725393c7a3cc6c43d))
+- Update file paths after src flattening ([fc88fd2](https://github.com/powerfullz/override-rules/commit/fc88fd2775110ca5b90462f5733c378b58d08624))
+- Sync udp design notes and fix stale yaml combo count ([250409a](https://github.com/powerfullz/override-rules/commit/250409a00f170b098d63f0c09cad1bcd3cf7299f))
+- Complete documentation for udp argument ([771a4a0](https://github.com/powerfullz/override-rules/commit/771a4a05782293ae51f9b2fd09978a39a296dc59))
+
+
+### Features
+
+- Add 3 new dns servers to default dns list ([b5ade30](https://github.com/powerfullz/override-rules/commit/b5ade30d6c3bf41e5a955eded6653029dd08a383))
+- Remove `fallback` dns field completely ([a13365b](https://github.com/powerfullz/override-rules/commit/a13365bd07d80d3494f96e74c1d5b8b93e007b81))
+
+
+### Refactoring
+
+- Move proxy group templates into templates/ ([4ad9a63](https://github.com/powerfullz/override-rules/commit/4ad9a63d9ba011e6d7e0daae1c598fa3c4e64b26))
+- Rename modules and files for intuitive naming ([b615ef8](https://github.com/powerfullz/override-rules/commit/b615ef8a51a153f858d8cf3813721ed81099414a))
+- Flatten src directory into project root ([2077309](https://github.com/powerfullz/override-rules/commit/20773092f584ba1441da7b79424c9589ee1561a0))
+
+
+### Styling
+
+- Switch to 2 spaces ident width ([d385264](https://github.com/powerfullz/override-rules/commit/d3852640ab26dcbe121ef77158b34ed1b0aa6347))
+- Use tabs instead of spaces ([46c92db](https://github.com/powerfullz/override-rules/commit/46c92db033b0b72a9beed046a8ac29c412159972))
+
+
+### Testing
+
+- Add new tests for builder/proxies.ts ([e9e6040](https://github.com/powerfullz/override-rules/commit/e9e60409476a04d502b0075483df9e6224c43c78))
 ## [2.10.5](https://github.com/powerfullz/override-rules/compare/src-v2.10.4...src-v2.10.5) (2026-12-02)
 
 
@@ -159,8 +219,6 @@
 - 同步服务组扁平化说明 ([2c20198](https://github.com/powerfullz/override-rules/commit/2c20198dc41842839f41f866f8d5e3564f440c2c))
 - 同步展平模式手动选择组说明 ([044a25a](https://github.com/powerfullz/override-rules/commit/044a25ac130f5ce4f9cdd244c6cdebe7d4a0e40c))
 - 说明空代理组兜底行为 ([81d4920](https://github.com/powerfullz/override-rules/commit/81d4920d840c5ab094be8eea6448b82788fcec27))
-- 同步地区组展平行为说明 ([bbd556d](https://github.com/powerfullz/override-rules/commit/bbd556d0566559da669499ec0e878aa7440a76e5))
-- 定稿地区组展平方案 (issue #64) ([7e96280](https://github.com/powerfullz/override-rules/commit/7e96280caa1542afb50121b6d6b994dd214e90b0))
 
 
 ### Features
@@ -168,7 +226,6 @@
 - 静态资源组优先使用低倍率节点 ([8c5a40b](https://github.com/powerfullz/override-rules/commit/8c5a40b519d896cba1f4578c81459aed650b4516))
 - 展平模式下服务组直接使用节点候选 ([7f6adc2](https://github.com/powerfullz/override-rules/commit/7f6adc21f9c74e5b30e9a7f4b75711421f93605f))
 - 展平模式移除手动选择组 ([209bcf6](https://github.com/powerfullz/override-rules/commit/209bcf6f38cdbc352be7e1995794eb47e64bb9ad))
-- 展平不足两个地区的代理组结构 ([e59519d](https://github.com/powerfullz/override-rules/commit/e59519dfe20ccad351a2bd1003a73beb7b542b02))
 
 
 ### Other
@@ -198,6 +255,17 @@
 
 - Add `.editorconfig` ([9a78daa](https://github.com/powerfullz/override-rules/commit/9a78daa6d70aaf81bec81b9ae1294727a22716ad))
 - 去除 AI Sop 词语 ([8cc4db8](https://github.com/powerfullz/override-rules/commit/8cc4db81f5507c2fb09503b87df661633f6a2ab7))
+
+
+### Documentation
+
+- 同步地区组展平行为说明 ([bbd556d](https://github.com/powerfullz/override-rules/commit/bbd556d0566559da669499ec0e878aa7440a76e5))
+- 定稿地区组展平方案 (issue #64) ([7e96280](https://github.com/powerfullz/override-rules/commit/7e96280caa1542afb50121b6d6b994dd214e90b0))
+
+
+### Features
+
+- 展平不足两个地区的代理组结构 ([e59519d](https://github.com/powerfullz/override-rules/commit/e59519dfe20ccad351a2bd1003a73beb7b542b02))
 ## [2.8.0](https://github.com/powerfullz/override-rules/compare/src-v2.7.6...src-v2.8.0) (2026-10-20)
 
 

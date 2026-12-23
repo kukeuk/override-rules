@@ -3,17 +3,17 @@ import type { ProxyNode } from "../types/proxy";
 import type { ForceUDP } from "../types/args";
 
 export function buildProxies(nodes: ProxyNode[], forceUDP: ForceUDP): ProxyNode[] {
-    return nodes.map((node) => {
-        switch (forceUDP) {
-            case 0:
-                node.udp = false;
-                break;
-            case 1:
-                break;
-            case 2:
-                node.udp = true;
-                break;
-        }
-        return node;
-    });
+	return nodes.map((node) => {
+		switch (forceUDP) {
+			case 0:
+				node.udp = false;
+				break;
+			case 1:
+				break;
+			case 2:
+				node.udp = true;
+				break;
+		}
+		return node;
+	});
 }

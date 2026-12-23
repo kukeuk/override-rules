@@ -13,16 +13,16 @@ const REGEXP_SPECIAL_CHARS = /[.*+?^${}()|[\]\\]/g;
  * @returns 包含原始字符串、编译后的 RegExp 对象以及 Clash `(?i)` 前缀 pattern 的匹配器对象
  */
 export function createCaseInsensitiveNodeMatcher(source: string): CaseInsensitiveNodeMatcher {
-    return {
-        source,
-        regex: new RegExp(source, "i"),
-        pattern: `(?i)${source}`,
-    };
+	return {
+		source,
+		regex: new RegExp(source, "i"),
+		pattern: `(?i)${source}`,
+	};
 }
 
 /** 转义节点名称中的正则元字符，使其只按字面量匹配。 */
 function escapeRegExp(value: string): string {
-    return value.replace(REGEXP_SPECIAL_CHARS, "\\$&");
+	return value.replace(REGEXP_SPECIAL_CHARS, "\\$&");
 }
 
 /**
@@ -31,10 +31,10 @@ function escapeRegExp(value: string): string {
  * @returns 无有效节点名时返回 `undefined`，表示无需排除。
  */
 export function buildNodeExcludeFilter(nodes: ProxyNode[]): string | undefined {
-    const names = [...new Set(nodes.map((node) => node.name))];
-    if (names.length === 0) return undefined;
+	const names = [...new Set(nodes.map((node) => node.name))];
+	if (names.length === 0) return undefined;
 
-    return `^(?:${names.map(escapeRegExp).join("|")})$`;
+	return `^(?:${names.map(escapeRegExp).join("|")})$`;
 }
 
 /**
@@ -43,11 +43,11 @@ export function buildNodeExcludeFilter(nodes: ProxyNode[]): string | undefined {
  * @param extra - 追加的过滤规则
  */
 export function combineExcludeFilters(
-    base: string | undefined,
-    extra: string | undefined
+	base: string | undefined,
+	extra: string | undefined
 ): string | undefined {
-    if (!base) return extra;
-    if (!extra) return base;
+	if (!base) return extra;
+	if (!extra) return base;
 
-    return `${base}|${extra}`;
+	return `${base}|${extra}`;
 }

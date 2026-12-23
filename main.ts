@@ -30,11 +30,11 @@ declare const $arguments: ScriptArgs;
 
 /** 读取脚本环境传入的参数；未检测到时返回空对象以使用默认值。 */
 function readRawArgs(): ScriptArgs {
-    try {
-        return $arguments;
-    } catch {
-        return {};
-    }
+	try {
+		return $arguments;
+	} catch {
+		return {};
+	}
 }
 
 /**
@@ -44,24 +44,24 @@ function readRawArgs(): ScriptArgs {
  * @param config - 上游订阅配置
  */
 function main(config: ClashConfig): ClashConfig {
-    if (!Array.isArray(config.proxies)) {
-        throw new Error("[kukeuk 的覆写脚本] 错误：Clash 配置中缺少有效的 proxies 字段");
-    }
+	if (!Array.isArray(config.proxies)) {
+		throw new Error("[kukeuk 的覆写脚本] 错误：Clash 配置中缺少有效的 proxies 字段");
+	}
 
-    const flags = buildFeatureFlags(readRawArgs());
-    const nodes = analyzeNodes(config.proxies, flags.countryThreshold);
-    const lists = buildBaseLists({
-        landing: nodes.landing,
-        landingNodes: nodes.landingNodes,
-        lowCostNodes: nodes.lowCostNodes,
-        nonLandingNodes: nodes.nonLandingNodes,
-        tailscaleNodes: nodes.tailscaleNodes,
-        regexFilter: flags.regexFilter,
-        regions: nodes.regionLayout,
-    });
-    const proxyGroups = buildProxyGroups({ flags, nodes, lists });
+	const flags = buildFeatureFlags(readRawArgs());
+	const nodes = analyzeNodes(config.proxies, flags.countryThreshold);
+	const lists = buildBaseLists({
+		landing: nodes.landing,
+		landingNodes: nodes.landingNodes,
+		lowCostNodes: nodes.lowCostNodes,
+		nonLandingNodes: nodes.nonLandingNodes,
+		tailscaleNodes: nodes.tailscaleNodes,
+		regexFilter: flags.regexFilter,
+		regions: nodes.regionLayout,
+	});
+	const proxyGroups = buildProxyGroups({ flags, nodes, lists });
 
-    return assembleConfig(config, { flags, nodes, proxyGroups });
+	return assembleConfig(config, { flags, nodes, proxyGroups });
 }
 
 (globalThis as Record<string, unknown>).main = main;
