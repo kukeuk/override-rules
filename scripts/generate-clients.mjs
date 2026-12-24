@@ -44,7 +44,7 @@ function parseCountries() {
     const start = src.indexOf("export const countriesMeta");
     const end = src.indexOf("\n};", start);
     const block = src.slice(start, end);
-    const parts = block.split(/^ {4}(\S+): \{$/m);
+    const parts = block.split(/^\t(\S+): \{$/m);
     const list = [];
     for (let i = 1; i + 1 < parts.length; i += 2) {
         let name = parts[i];
