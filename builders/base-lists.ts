@@ -3,6 +3,7 @@
  */
 
 import { countryGroupName, PROXY_GROUPS } from "../data/group-names";
+import { HK_V6_NODE_PATTERN } from "./proxy-groups";
 import { buildList } from "../utils/common";
 import { buildNodeExcludeFilter } from "../utils/regex";
 import type {
@@ -45,6 +46,7 @@ function buildFlattenedNodeSource(
  */
 interface FlattenedListsInput {
 	landing: boolean;
+	hasHkV6: boolean;
 	hasLowCost: boolean;
 	flattenedNodeSource: ProxyGroupNodeSource | null;
 	flattenedNodes: ProxyNode[];
@@ -52,6 +54,7 @@ interface FlattenedListsInput {
 
 function buildFlattenedBaseLists({
 	landing,
+	hasHkV6,
 	hasLowCost,
 	flattenedNodeSource,
 	flattenedNodes,
@@ -62,6 +65,7 @@ function buildFlattenedBaseLists({
 	// 避免服务组仍然停留在「引用一个已展平的组」的中间状态。
 	const defaultSelector: ProxyGroupCandidate[] = buildList<ProxyGroupCandidate>(
 		landing && PROXY_GROUPS.LANDING,
+		hasHkV6 && PROXY_GROUPS.HK_V6,
 		flattenedNodeSource,
 		hasLowCost && PROXY_GROUPS.LOW_COST,
 		"DIRECT"
@@ -87,6 +91,7 @@ function buildFlattenedBaseLists({
 		defaultProxiesDirect: buildList<ProxyGroupCandidate>(
 			"DIRECT",
 			landing && PROXY_GROUPS.LANDING,
+			hasHkV6 && PROXY_GROUPS.HK_V6,
 			flattenedNodeSource,
 			hasLowCost && PROXY_GROUPS.LOW_COST
 		),
@@ -100,6 +105,7 @@ function buildFlattenedBaseLists({
  */
 interface GroupedListsInput {
 	landing: boolean;
+	hasHkV6: boolean;
 	regexFilter: boolean;
 	hasLowCost: boolean;
 	suffixedCountryNames: string[];
@@ -109,6 +115,7 @@ interface GroupedListsInput {
 
 function buildGroupedBaseLists({
 	landing,
+	hasHkV6,
 	regexFilter,
 	hasLowCost,
 	suffixedCountryNames,
@@ -133,6 +140,7 @@ function buildGroupedBaseLists({
 			PROXY_GROUPS.AUTO,
 			PROXY_GROUPS.FALLBACK,
 			landing && PROXY_GROUPS.LANDING,
+			hasHkV6 && PROXY_GROUPS.HK_V6,
 			suffixedCountryNames,
 			hasLowCost && PROXY_GROUPS.LOW_COST,
 			PROXY_GROUPS.MANUAL,
@@ -141,6 +149,7 @@ function buildGroupedBaseLists({
 		defaultProxies: buildList(
 			PROXY_GROUPS.SELECT,
 			landing && PROXY_GROUPS.LANDING,
+			hasHkV6 && PROXY_GROUPS.HK_V6,
 			suffixedCountryNames,
 			hasLowCost && PROXY_GROUPS.LOW_COST,
 			PROXY_GROUPS.MANUAL,
@@ -149,6 +158,7 @@ function buildGroupedBaseLists({
 		defaultProxiesDirect: buildList(
 			"DIRECT",
 			landing && PROXY_GROUPS.LANDING,
+			hasHkV6 && PROXY_GROUPS.HK_V6,
 			suffixedCountryNames,
 			hasLowCost && PROXY_GROUPS.LOW_COST,
 			PROXY_GROUPS.SELECT,
@@ -174,10 +184,12 @@ export function buildBaseLists({
 }: BuildBaseListsInput): BaseLists {
 	const suffixedCountryNames = regions.groupedCountries.map(countryGroupName);
 	const hasLowCost = lowCostNodes.length > 0 || regexFilter;
+	const hasHkV6 = landingNodes.some((node) => HK_V6_NODE_PATTERN.test(node.name));
 
 	if (regions.mode === "flattened") {
 		return buildFlattenedBaseLists({
 			landing,
+			hasHkV6,
 			hasLowCost,
 			flattenedNodeSource: buildFlattenedNodeSource(
 				regions.flattenedNodes,
@@ -191,6 +203,7 @@ export function buildBaseLists({
 
 	return buildGroupedBaseLists({
 		landing,
+		hasHkV6,
 		regexFilter,
 		hasLowCost,
 		suffixedCountryNames,

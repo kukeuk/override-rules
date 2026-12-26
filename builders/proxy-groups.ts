@@ -7,7 +7,7 @@
  * - 代理组模板：`templates/proxy-group.ts`
  */
 
-import { countriesMeta } from "../data/countries";
+import { COUNTRY_KEYS, countriesMeta } from "../data/countries";
 import { countryGroupName, PROXY_GROUPS } from "../data/group-names";
 import { ICONS } from "../data/icons";
 import { LOW_COST_NODE_MATCHER } from "../data/low-cost";
@@ -40,8 +40,15 @@ function buildManualGroup(ctx: GroupBuildContext): ProxyGroup | null {
 	return selectGroup(PROXY_GROUPS.MANUAL, ICONS.manual, ctx.nodes.manualNames);
 }
 
+/** 本 fork 的香港 v6 落地节点（HK-v6micro / HK-v6nano / HK-v6lxc 等）名称匹配。 */
+export const HK_V6_NODE_PATTERN = /^HK-v6/i;
+
 /** 顶层选择类代理组：选择代理、手动选择、以及链式代理相关组。 */
 function buildFrontGroups(ctx: GroupBuildContext): Array<ProxyGroup | null> {
+	const hkV6Names = ctx.nodes.landingNodes
+		.filter((node) => HK_V6_NODE_PATTERN.test(node.name))
+		.map((node) => node.name);
+
 	return [
 		selectGroup(PROXY_GROUPS.SELECT, ICONS.select, ctx.lists.defaultSelector),
 		buildManualGroup(ctx),
@@ -58,7 +65,11 @@ function buildFrontGroups(ctx: GroupBuildContext): Array<ProxyGroup | null> {
 					),
 					interval: 300,
 					tolerance: 50,
-			  }
+				}
+			: null,
+		// 本 fork 新增「香港v6」手动选择组：单独筛香港 v6 落地节点，可固定走 Micro
+		hkV6Names.length > 0
+			? selectGroup(PROXY_GROUPS.HK_V6, countriesMeta[COUNTRY_KEYS.hongKong].icon, hkV6Names)
 			: null,
 	];
 }

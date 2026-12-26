@@ -12,6 +12,7 @@ export const PROXY_GROUPS = {
 	AUTO: "自动选择",
 	FALLBACK: "故障转移",
 	LANDING: "落地节点",
+	HK_V6: "香港v6",
 	LOW_COST: "低倍率节点",
 	FRONT_PROXY: "前置代理",
 	STATIC_RESOURCES: "静态资源",
