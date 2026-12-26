@@ -184,7 +184,9 @@ export function buildBaseLists({
 }: BuildBaseListsInput): BaseLists {
 	const suffixedCountryNames = regions.groupedCountries.map(countryGroupName);
 	const hasLowCost = lowCostNodes.length > 0 || regexFilter;
-	const hasHkV6 = landingNodes.some((node) => HK_V6_NODE_PATTERN.test(node.name));
+	const hasHkV6 = [...landingNodes, ...nonLandingNodes].some((node) =>
+		HK_V6_NODE_PATTERN.test(node.name)
+	);
 
 	if (regions.mode === "flattened") {
 		return buildFlattenedBaseLists({

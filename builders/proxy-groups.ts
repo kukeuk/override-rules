@@ -45,7 +45,7 @@ export const HK_V6_NODE_PATTERN = /^HK-v6/i;
 
 /** 顶层选择类代理组：选择代理、手动选择、以及链式代理相关组。 */
 function buildFrontGroups(ctx: GroupBuildContext): Array<ProxyGroup | null> {
-	const hkV6Names = ctx.nodes.landingNodes
+	const hkV6Names = ctx.nodes.allNodes
 		.filter((node) => HK_V6_NODE_PATTERN.test(node.name))
 		.map((node) => node.name);
 
