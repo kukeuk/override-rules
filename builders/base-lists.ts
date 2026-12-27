@@ -80,6 +80,7 @@ function buildFlattenedBaseLists({
 	// 展平模式即使启用 regex 也要显式枚举非落地节点：前置代理组不能包含落地节点，
 	// 否则会和 `dialer-proxy: "前置代理"` 形成循环引用。Tailscale 节点同理不应作为前置代理。
 	const frontProxySelector = buildList(
+		hasHkV6 && PROXY_GROUPS.HK_V6,
 		"DIRECT",
 		flattenedNodes.map((node) => node.name)
 	);
@@ -165,7 +166,12 @@ function buildGroupedBaseLists({
 			PROXY_GROUPS.MANUAL
 		),
 		defaultFallback,
-		frontProxySelector: buildList(suffixedCountryNames, "DIRECT", !regexFilter && frontProxyNames),
+		frontProxySelector: buildList(
+			hasHkV6 && PROXY_GROUPS.HK_V6,
+			suffixedCountryNames,
+			"DIRECT",
+			!regexFilter && frontProxyNames
+		),
 	};
 }
 
